@@ -1,6 +1,6 @@
 # THE JOURNEY - full machine book (llms-full.txt)
 # Dry dev-log of the whole journey, one day per section. Human chapters: *.ru.md / *.en.md
-# Auto-concatenated from 154 daily .dev.md files. Story canon: canon/README.md
+# Auto-concatenated from 156 daily .dev.md files. Story canon: canon/README.md
 
 
 == 2026-05-27.dev.md
@@ -24141,3 +24141,380 @@ No canon beats for 26.11; the chapter is built from retros only (38 retros, 0 pe
 Sources: 38 retros, personal 0, no canon beats.
 
 ✍️ Написано: Fable/Opus
+
+
+== 2026-11-27.dev.md
+
+---
+title: "Day 177 - 2026-11-27: the rule in the header sinks, the tail holds; rules at the top of a 500-line skill reach behaviour at 49.2%, header plus tail anchor at 96.4% (504 grades, 7 LLMs), the canon cut at full stops lost its exceptions until merged into 56 whole rules, and Antigravity loads 23 702 of 69 864 bytes of GEMINI.md"
+date: 2026-11-27
+day_index: 177
+week: 26
+month: "november-delivery"
+lang: en
+kind: machine
+voices: [mike]
+audience: llm
+sessions_covered: [antigravity-7llm-kaper-eval-and-m2-outreach-a0075b3a, linkedin-unban-siege-waves-1-4, ai-money-jargon-podcast, antigravity-index-and-cards-distill, apply-forms-polarity-and-rails, backup-offsite-two-writers-and-task-timeout, call-followup-omi-h57472, canon-lint-and-gemini-truncation, canon-v715-cold-10model-exam, five-whys-asked-anton-manual-work, ideal-candidate-19-podcasts-found, linkedin-funnel-star-and-dev-star-article, linkedin-siege-cross-check-1be996af, mac16-job-apply-pipe-seven-roots, macpro192-call-voices-by-voice, omi-diarization-fleet, outbound-debt-pr1378-sdk, plaud-cloud-transcript-root-and-misha-call, plaud-history-to-vault, plaud-omi-daily-pipeline-check, rainbow-memory-and-fleet-sheet-connect, sirenka-backend-h57773]
+artifacts:
+  - find:rules-in-skill-header-wash-out
+  - find:tail-anchor-96-percent
+  - find:canon-cut-by-dot-loses-exceptions
+  - find:bare-links-opened-0-of-10
+  - find:gemini-md-truncated-23702-of-69864
+  - find:onnx-voice-only-at-200-frames
+  - find:plaud-default-rule-off
+  - find:plaud-id-prefix-f-silent-zero
+  - find:backup-two-writers-one-folder
+  - find:tg-archive-guard-green-on-partial-leg
+  - tool:kaper_outward_skills_upgrade.py
+  - tool:claude_md_guard.py
+  - tool:canon_tools_lint.py
+  - tool:mac_voices.py
+  - tool:plaud_pull.py
+  - tool:choice_draft.py
+tags: [tail-anchor, recency-bias, skill-header-washout, long-context, canon-fragmentation, self-contained-rule, bare-links, autonomy-brakes, effort-classes, byte-truncation, offset-probe, onnx-fixed-window, speaker-embedding, plaud-default-rule, id-prefix-drift, silent-zero, two-writers-one-folder, task-time-limit, polarity-pick, green-on-partial, headless-as-human, stale-lock, hot-cold-recall]
+---
+
+# Day 177 - 2026-11-27: the rule in the header sinks, the tail holds; rules at the top of a 500-line skill reach behaviour at 49.2%, header plus tail anchor at 96.4% (504 grades, 7 LLMs), the canon cut at full stops lost its exceptions until merged into 56 whole rules, and Antigravity loads 23 702 of 69 864 bytes of GEMINI.md
+
+Dev-log form. Assembled from retros only (26 retros, 4 personal not used). Numbers only from the retros.
+
+Defect: position of a rule inside a long input decides whether it reaches behaviour. Variants: rule at the head of a long skill washes out (recency bias); rule split from its exception by mechanical sentence cutting; rule past a byte truncation limit; model fed an input length it silently mishandles.
+
+Position on the line: 173 silent fallback is paid, loud refusal is free; 174 my own fix is the next outage; 175 the green was looking the wrong way; 177 the rule in the header sinks, the tail holds.
+
+## 1. Main cases
+
+### 1.1 Tail anchor eval
+
+| Item | Fact |
+|---|---|
+| Design | 7 LLMs x 3 skill states x 4 scenarios = 84 calls, 504 grades |
+| State A: short pointer link in header | 44.6% |
+| State B: full rules block in header | 49.2% |
+| State C: header + tail anchor v2.0 | 96.4% (162.0/168) |
+| Gain C vs B | +47.2 p.p. |
+| Root | on a 500-line procedure the start of the context washes out; pointer link does not work at all |
+| Fix | KAPER-TAIL-ANCHOR v2.0 with three-mission pusher on 37/37 skills (was 22) |
+| Tooling | `kaper_outward_skills_upgrade.py` selftest 4/4, dry-run 37/37; `principles_arms.py verify` 333/333 |
+| Outward | long read EN+RU in public repo; letter to 5 engineers, 5/5 delivered (confirmed by message ids) |
+
+### 1.2 Canon cut at full stops
+
+| Item | Fact |
+|---|---|
+| Input | `CLAUDE.md` v7.14.0, 120 765 B, 1 133 lines |
+| Exam | cold, 500 lines x 10 models = 5 000 grades |
+| Result | strict models rejected 74% to 91% of fragment lines |
+| Bare links | 82 links, 7.6 KB, followed 0/10 |
+| Root 1 | mechanical split at "." tore rules from their exceptions |
+| Root 2 | internal jargon and braking phrases made models ask permission on reversible steps |
+| Fix | merged into 56 whole rules, jargon expanded; 120 765 -> 59 818 B (-50.5%) |
+| Retest | 560/560 PASS, 0/560 autonomy brakes |
+| Guard | `claude_md_guard.py --lint-autonomy`; candidate v7.15.0 waited for owner "+" |
+| Side find | Effort classes: class A slows 3-10x on High; class B (Argon, GLM, Qwen) needs High |
+
+### 1.3 GEMINI.md byte truncation in Antigravity
+
+| Item | Fact |
+|---|---|
+| File | `GEMINI.md` 69 864 B; loaded 23 702 B |
+| Probe | 6 questions on lines at known byte offsets: seen at 6734, 8210, 17 871; not seen at 26 581 and beyond |
+| Tool self-report | agy: "truncated 46162 bytes" |
+| Normal mode | agent reads file from disk itself, 2/2 |
+| Lint on Mac | `canon_tools_lint.py` 8/11 doors (3 false dead); root: HOMES defined only for Windows; now 11/11 |
+| Test | item 6 red before edit (threshold found>=20, canon has 11 instruments) |
+| Open | `GEMINI.md` backup 0 B, file empty between builds, root not found (journal 1/3) |
+| Cut | CI "line width <=100" (63 lines >100, always red) |
+
+### 1.4 Voice embedding needs exactly 200 frames (Mac, offline)
+
+| Item | Fact |
+|---|---|
+| Symptom | one-person monologue jumped between 4 voices |
+| Root | ONNX model accepted any length and drifted silently |
+| say-voices at 200 frames | same 0.82 / other 0.11 |
+| say-voices at 202-310 frames | 0.96 / 0.93 (no separation) |
+| Live room | same 0.52-0.68, other 0.23-0.28; merge threshold distance 0.7 |
+| Fix | `embed()` always feeds 200-frame blocks; `_shared/mac_voices.py`; patch to `screenpipe_call_retx.py` |
+| Result | "one Anton" window 5 voices -> 1; "two people" window -> 2 voices + 1 junk on 3 lines |
+| Tests | `_test_mac_voices.py`, `_test_screenpipe_call_retx_mac.py`; old code 5 failures |
+
+## 2. Silent zeros and one-surface greens
+
+| Case | Fact | Fix / proof |
+|---|---|---|
+| Plaud "no vendor text" | CLI "Available: (none)"; agent transcribed on GPU and reported "no text"; owner: "heresy" | root: Default rule auto-transcription Off in account; CLI/API read-only; rule on, Generate 24-26.11 (8 recordings with Plaud text) |
+| Plaud cloud state | 427 recordings: 294 text, 130 none, 3 not polled (429); 50 "present but empty": 4 live text, 46 empty (38 of 46 quiet recorder); quota 100 h/day (99 h 48 m used), queue 120 recordings / 276 h | loudness normalisation before GPU (1583 -> 27892 B); finite routine `plaud-history-generate`; table 252 with Plaud text, 0 lagging in probe; `plaud_pull.py` three stages, `_probe_plaud_gap.py` |
+| Plaud digests stalled since 09.11 | raw 643 (f_ 355); digests 244; queue 220, night limit 40 (~6 nights); Omi notes 588, digests 0 | root: `audio_inbox.py` read only `raw/of_*.json`, vendor switched to `f_` from 03.11; `_pid8` + `_plaud_raw_files`; red test; live "candidates 222, done 2"; embedding visible from 28.11 |
+| Cloud backup | first claim "no cloud copy" false (stale guard report 16.11, trash); base 17.69 GB, delta 10.89 GB present since 22.11 | root 1: second node wrote same folder (one manifest, "two copies" rule dropped neighbour set); root 2: task killed at 1 h limit (event 329, 04:40; 15.11 run took 56/60 min); subfolder per node, limit 3 h 50 min, start 01:00; `_test_backup_api_node_subfolder.py` rc 0, old code rc 1; live run unverified |
+| Job apply under-fill | Mac16 1-3 forms/night; hub 170 roles/week, 9 applied; 197 orphans/2 weeks (105 unanswered, 35 timeout, 34 CV not ready, 14 captcha); 1210 live blocked rows; night 27.11: hub 4 + Mac 2 + laptop 3 = 9 | 8 roots incl. `essay_draft.py` class missing from `llm_routing.json` (empty 25/25), heal steps in routine silent since 25.09, blocked = done, Mac16 not in node list, unstable hostname, phrase polarity (9 cases), Ashby labels as refusal, no multiple-choice responder; fixes: explicit rails grok,muse,agy,claude, `_heal_blocked`, `_polarity_pick` (None on ambiguity), `choice_draft.py`; 47 canon tests green, mutant 9 fails; mail check 19 applications: 10 with mail, 9 without |
+| Test trap | test repeated regex in body instead of calling module function; first green false (backspace bytes in live code) | test calls live function |
+| Omi diarization | live room: cloud 9 Speakers; isUser 8 of 1100+ lines; two similar female voices merged | root: Apple Silicon default local Parakeet splits by source only; `forceCloudSTT=true` + `omi_keepalive.sh` v4 (red probe: key erased, guard restored); no own diarizer |
+| 19 podcasts "lost" | CLI under one account saw 0/19 | independent check 19/19, 42 audios (RU+EN) on another account; links with `?authuser=`; hub summary drafted 26.11 never reached owner |
+| TG archive guard | night leg rc=3, 2803 of 61 705 dialogs; guard read max(date) of first dialogs, GREEN | Telethon 1.45 lacked constructor 0x7ad15240 -> 1.46.0; manual leg 61 703 rc=0, new_msgs 2818; `tg_account_freshness.py` RED on leg rc != 0 (test 4/4, mutant 1/4); archive twice a day (read lag 23 h -> 12 h) |
+| Same session deltas | topology "hub master, Mayak copy" (nightly rsync, 7.2 GB); WA send in one command: panel caught `send` calling `run()` with no target and sending stale queue draft, fixed; "wa_call hole past gates" diagnosis wrong (grep on another copy), no gate built | |
+
+## 3. Memory and instruments
+
+| Case | Fact | Fix / proof |
+|---|---|---|
+| Headless as human | after antigravity-cli (24.11) 2 533 `[HEADLESS-SCRIPT-CALL]` filed as driver=human; card queue 2 357 sessions; `_scrub_obj` turned session_id into `hermes:<TOKEN>` | `SEED_RE`/parse in `hot_memory.py`, `_NO_SCRUB_KEYS` in `session_cards.py` (57 tests, red probe); cards 1 451/1 451 |
+| Config Git Snapshot | failed 80 times in a row since 20.11; stuck `index.lock` 9 703 min (6.7 days) | auto-collector for locks older than 30 min |
+| lead-thread-watch | failed hourly (one thread missing username) | 32 threads enriched |
+| Status collectors | 31+ live guards painted failed: hardcoded 5 names instead of expected exit code map (66 robots) | single `expected_exit_codes.json` |
+| Rainbow memory bench | 8 modes, 24 queries, 32 010 sessions; stop after 14-day hot hit loses 100% of old rules (Recall@5 66.7%) | hot 14 days + cold FTS 91.7% (22/24) in 20-55 ms; wired into `hot_first_prompt_hook.py` |
+| ask_recall_gate | searched the ANSWER with the question's words, stock lives under its own name (v12.1, 12 of 1308) | not applied: another claim held the zone 24 h |
+| Outbound watch | PR reply in foreign repo waited 28 h vs 24 h ceiling; `outbound_watch` blind to threads outside registry | open |
+| Development star | LinkedIn funnel from the siege machine, 0 LLM, 10/10 checks; article went out before mandatory frontier review | Astra+Argon review found method errors missed by a 12-agent pipeline |
+
+## 4. Patterns
+
+P1. A load-bearing rule in a long skill goes into a tail anchor; a header block alone holds about as well as a pointer link.
+
+P2. A pointer link to rules is not a rule; 82 bare links were followed 0 of 10 times.
+
+P3. Every rule is self-contained with its exception; cutting at full stops produces fragments strict models reject.
+
+P4. A truncating loader keeps only the head; probe what was actually loaded by asking about known byte offsets.
+
+P5. A model with a fixed input window must be fed that window; "accepts any length" can mean "drifts silently".
+
+P6. A selection that drops to zero without an error needs an "expected N, got M" counter; vendor prefix drift (`of_` -> `f_`) zeroed digests for weeks.
+
+P7. "Vendor has no data" is a claim until the vendor's own settings page is checked; CLI and API may be read-only.
+
+P8. A freshness guard reads the leg's exit code, not the max date of the first rows.
+
+P9. Two writers never share one backup folder; per-node subfolders.
+
+P10. A test calls the live module function; a regex copied into the test body gives a false green.
+
+## 5. Not verified
+
+New backup limit in a live run; Plaud digest embedding (visible only from 28.11); root of the empty `GEMINI.md` backup; `ask_recall_gate` v12.1 not applied; outbound watch for threads outside registry.
+
+## 6. Slips logged
+
+"No text" reported from the CLI without checking the account rule (owner: "heresy"); "no cloud copy" concluded from a stale guard report and the trash; first green from a test that copied the regex; "wa_call hole" diagnosed by grep on another copy; 19 podcasts searched under the wrong account; article published before mandatory review.
+
+## 7. Source note
+
+Built from retros only (26 retros, 4 personal not used). Owner quote is short and taken from the retros. No client names, case numbers or firm names.
+
+Sources: 26 retros, personal 4 (not used).
+
+✍️ Написано: Claude Opus 5.5
+
+
+== 2026-11-28.dev.md
+
+---
+title: "Day 178 - 2026-11-28: the first explanation was almost always wrong; captcha stopped 97 of 1930 blocked vacancies (5.03%), vault search lost 38 of 50 s to 1526 stat calls in a secrets check, and a sync report built on sender view and shortcuts was wrong in 6 of 7 conclusions"
+date: 2026-11-28
+day_index: 178
+week: 26
+month: "november-delivery"
+lang: en
+kind: machine
+voices: [mike]
+audience: llm
+tags: [measure-before-fix, captcha-attribution, answers-canon, profiler, stat-storm, per-process-cache, ntfs-junction, wave-selection, quota-from-platform-limit, class-lane, syncthing-cpu, zombie-sessions, process-storm, exit-124, warm-server-kill, scandir-cache, sqlite-wal, bench-past-live-entry, attribution-error, tail-anchor, ai-trap-guard, single-registry, rule-lost-in-compression, receiver-view, empty-path-false-zero, chunk-size-bench]
+---
+
+# Day 178 - 2026-11-28: the first explanation was almost always wrong; captcha stopped 97 of 1930 blocked vacancies (5.03%), vault search lost 38 of 50 s to 1526 stat calls in a secrets check, and a sync report built on sender view and shortcuts was wrong in 6 of 7 conclusions
+
+Dev-log form. Assembled from retros only (27 retros, 5 sensitive retros not used); no canon beats for 28.11 (section 9). Numbers only from the retros and the day digest.
+
+Defect: the first causal explanation is stated before measurement and is wrong. Variants: blaming an external gate (captcha) for internal failures, blaming index size for a per-process stat walk, blaming the pool for a selection gap, reading sync on the sender, benching past the live entry, taking a cut rule for an agent invention.
+
+Position on the line: 173 silent fallback is paid, loud refusal is free; 174 my own fix is the next outage; 175 the green was looking the wrong way; 176 the fix landed in a file nobody reads; 178 the first explanation was almost always wrong.
+
+## 1. Main cases
+
+### 1.1 Captcha attribution in application blocks
+
+| Item | Fact |
+|---|---|
+| Belief | applications stall because of captcha |
+| All-time | captcha stopped 97 of 1930 blocked vacancies (5.03%) |
+| Last 14 days | 22 of 593 (3.71%) |
+| Other causes | 14 internal: no rules in `answers_canon` for ~10 frequent questions, `jd_too_short` on 158 cards, city dropdown, PDF timeout |
+| Fix | `answers_canon.py` extended; tests 45/45 and 21/21 |
+| Requeue | `apply_retry.py` returned 96 vacancies to `new` |
+| Rollout | 5 applying machines |
+
+### 1.2 Vault search: stat walk in the secrets check
+
+| Item | Fact |
+|---|---|
+| Symptom | search hung >200 s |
+| Profile | cProfile: of 50 s `load_index`, 38 s = 1526 `stat` calls in `_bus_parcel_ids` (walk of 850 parcel folders) |
+| Root | parcel cache lives only inside a process; `brain_ask` starts a new process each time |
+| Fix | parcel shape check before walk + `os.scandir` in `secret_denylist.py` |
+| Effect | parcel walk 11.8 -> 1.7 s (same 1185 names); `load_index` 41.1 -> 12.9 s |
+| Review | three lenses found a hole: dangling NTFS junction counted as a parcel; closed, +3 tests |
+| Tests | 29 OK |
+| Not run | red probe and the 3 new tests; command guard rejected all commands ("warm dispatcher did not answer") |
+
+### 1.3 Application throughput: pool vs selection
+
+| Item | Fact |
+|---|---|
+| Order | owner: "30 days non-stop, quality, CV per vacancy, do a recall" |
+| Rate | ~6.6 applications/day (93 over 14-27.11, jobs.db) |
+| Pool | 6507 fresh rows in 1028 companies; not the bottleneck |
+| Bottleneck 1 | night wave selection ~193 candidates; 31% of slots go to SKIP |
+| Bottleneck 2 | 42% of rows deferred to browser stage |
+| Bottleneck 3 | blocked-question 15 of 54; 661 in the database |
+| YC | platform limit 10/week; queue empty due to `last_seen == max` filter; crawl degraded since 17.11 (296 roles vs 3393); 3 night runs zero; 18 empty runs |
+| Lesson | set quota from the real platform limit |
+| Review | checkers refuted 5 scouting claims |
+| Manual lane | owner 20-30 min/day (captchas and one board); without it the realistic bar is 18-25/day |
+
+### 1.4 Anti-abuse lane in the night wave
+
+| Item | Fact |
+|---|---|
+| Measurement | 382 titles of the class with status=new; 2 applications after 16.10 out of ~170 fleet applications |
+| Security cluster | 1824 new vs 3 applications |
+| Root | `pipe_a_night.select` had no lane for the class; threshold score>=10 without salary range |
+| Fix | `ABUSE_SHARE=20`, `ABUSE_PER_CO=2`, `is_abuse()`, `SECURITY_SHARE=10` |
+| Dry wave on DB copy | 0 of 131 -> 20 roles from 18 companies; after review 150 rows, 29 companies |
+| Tests | A1-A11, red on old code |
+| Side find | one company board recorded as greenhouse (GET 404), live board is ashby (GET 200) |
+| Open | night wave started during the edit; which version it loaded is unchecked |
+
+### 1.5 Hub lag: three sources and a hook graveyard
+
+| Item | Fact |
+|---|---|
+| Syncthing | 202.6% CPU on 6 sessions-raw folders -> 12.3% with `fsWatcherDelayS=300`, `rescanIntervalS=21600` (`syncthing_slow_sync.py`) |
+| Zombies | 31 claude.exe sessions older than 12 h; python RAM 20.3 -> 5.2 GB (`session_reaper.py`) |
+| Process storm | 7675 launches in 10 min, 1549 from dead hook `orca_codex_observer`; Codex spawns -76% |
+| Root rc=124 | cold start of `hook_dispatch.py` on Windows did not apply `SERVE_HANG_FLOOR_SEC` 25 s; `constitution_guard` cut 16 times at 10 s; rc=124 inside the warm server called `os._exit(124)` and killed the whole server |
+| Third wave | `_keep_fresh()` dropped one module from `sys.modules` while a second held a stale reference; `os.scandir` cache in `onair.load_active()` 1344 -> 94 ms (14x); `wide_roots()` 2625 -> 78 ms; WAL in `turnstate_hook` 110 -> 31 ms |
+| Files | `hook_dispatch.py`, `onair.py`, `workspace_write_lease.py`, `hot_first_prompt_hook.py` (0.8 s cutoff on bm25) |
+
+### 1.6 Fleet hook latency: live log over bench
+
+| Item | Fact |
+|---|---|
+| Start p50 | hub 8.6 -> 0.1 s; ZB 17.9 -> 0.32 s; Mac16 15.1 -> 8.2 s live |
+| Hook count at start | Mac16 20, hub 2, Studio 4; 7 disabled on Mac16, start 5.7 -> 1.2 s on bench |
+| Regression | swapping `memory_recall` for `hot_first` on Mac16: 1.0 -> 5.6 s; rolled back |
+| False win | first bench bypassed the live entry: 0 bytes in 200 ms |
+| Fix | paired bench via `--event` + `HOOK_DISPATCH_CONFIG` (`mac16_hook_bench.py`, `hook_log_stats.py`) |
+| Attribution | panel: ZB speed-up came from the 26.11 config cleanup; `python -S` gave 20-25 ms |
+
+### 1.7 Sessions into the vault: report wrong in 6 of 7
+
+| Item | Fact |
+|---|---|
+| Fan-out | 12 agents (4 readers, 7 opponents, 1 critic), 51 min |
+| Result | first report wrong in 6 of 7 conclusions |
+| Root | looked only at shortcuts and Syncthing; Cursor, Grok and Codex have nightly md exports (Cursor 63 notes, Grok 17 144 md) |
+| Live holes | 5 Cursor conversations only in `state.vscdb` (1.4 GB); Grok shortcut removed 24.11; nightly exports red (rc=3); `hot_coverage` undercounted |
+
+### 1.8 Syncthing delivery: read the receiver
+
+| Item | Fact |
+|---|---|
+| Receivers | need=0 and local>=global in 29 of 30 cells |
+| Senders | completion 95%, needItems 15 915 |
+| In flight | one node downloading 18 340 of 59 276 |
+| Healer slip | first one-liner with an empty path gave false left=0 |
+| Correct run | Mayak: dry 8 -> apply 8 -> dry 0 |
+| Fix | `sessions_heal_from_old.py`: empty or wrong path = rc=2; rolled to 5 nodes with sha check |
+| Open | old pipes removed without the "100% on all" condition; who removed them is not established |
+
+### 1.9 Machine stamp rule lost in compression
+
+| Item | Fact |
+|---|---|
+| Loss | §7.10.1 cut during canon compression to v7; lived only in CHANGELOG; back after 47 days |
+| Short form | `*HO5-84373` 0 occurrences in 50 days (`git log --all -S`) |
+| Versions | canon v7.15.0 -> v7.16.0; Bible v2.0.0 -> v2.1.0 |
+| Recall | 7 agents, 287 calls, 1.16 M tokens, 2 h 42 min |
+| Misread | 3 of 6 lenses took the owner's decision for an agent invention, because the text had been cut |
+| Review | first edit rejected as mandate substitution (a ban attributed to the owner that he never gave) |
+| Instrument | panel of six: counters 50/50 and 98.8% measure presence of a line, not compliance with the spec |
+
+## 2. Prompt, guards and registries
+
+| Case | Fact | Fix / proof |
+|---|---|---|
+| Role tail anchor | 338 skills; role in last 40 lines in 106, only at the top in 221; eval 26.11: header at top 0/28, +9 tail lines 15/28 (7 LLM, 84 calls) | one hook `role_tail_anchor.py` (~430 chars), dispatcher 0.04 s per call; SELFTEST 6/6, mutant rc=1 |
+| Role anchor limits | own A/B not done; effect on agreeableness not proven; log wrote "injected" while the Antigravity adapter swallows additionalContext | log now writes "printed" |
+| AI-trap form guard | `label_guard.py` forks caught 3/9 -> 9/9; NEG 4/4 clean; FAILED 0; red_proof red | tests I6-I9 in `_test_label_guard.py`; open: a fork without the words LLM/AI/bot passes |
+| Neighbour session crash | lease hook blocks reading commands with `cd` and heredoc into its own scratchpad (2 sessions); `constitution_guard` hangs >10 s (3 times) | logged |
+| Heresy registries | 3 sources: `Cofounder-Heresy-Log.md`, `cofounder_debug.jsonl` (3 records), empty duplicate `eres.py`; moved 3 of 3, `eres.py` to `_archive` (reversible) | root: canon line 1.2.1 points to jsonl while `cofounder_debug.py` writes another file; canon edit waits for owner "+" |
+| Class T3 | 52 entries past the §5.10 threshold; no five whys run | open |
+| Own slip | appended a line to a shared MOC right after the lock answered BUSY rc=7 (commands chained without checking rc) | logged |
+
+## 3. Retrieval and instruments
+
+| Case | Fact |
+|---|---|
+| Chunk size bench | 411 notes (4.0 M chars), 571 questions with code-verified quotes; 10 embedders + BM25 + hybrid; 10 chunkings |
+| Current | e5-base 1500: 0.741 (6000 chars), 0.504 (2000) |
+| rec500 | 0.792 and 0.676; +17.2 pp at 2000, CI [12.8; 21.7], p=1.1e-12 |
+| Best hybrid | fix600: 0.846 |
+| Decision | live chunking unchanged; waits for gold-184 check (rollback threshold 0.01) |
+| Bench slip | until-loops with `pgrep -f` matched themselves |
+| Price bench | `stats.py` looked for the OpenRouter price field; llmapi returns `cost_usd_input/output`; "0 of 36" meant a different field name; fixed; live run 144 + 72 requests; article EN + RU published (commit f0feb34) |
+| Extra ask | "create an account?" inside a voice note with a direct order = superfluous question (class T3) |
+
+## 4. Other sessions of the day
+
+| Case | Fact |
+|---|---|
+| Reasoning aloud audit | 14 days of transcripts on one node: 61 `stop_reason=refusal` stops in 28 sessions (Opus 57, Fable 4); 644 readable thinking summaries of 1270 blocks; phrase about a training corpus in 322 skills while `star_corpus=0`; canon unchanged by order, proposal waits for owner "+"; podcasts not listened in full |
+| Star pains from voice notes | `pains_loader.py` (0 LLM): 1295 voice notes, 1141 with text; bot caption pulled 333 of 1141 (29%) into one ray, caption now stripped before classification; tests 12/12, red on 4 breaks; published as Star version 17; not checked visually in a browser |
+| WA one-command door | parallel session held live leases on the files, so this session was read-only plus messaging; `_test_wa_robot` 16 OK; mutation of the `only_id` filter -> FAILED rc=1, revert -> OK rc=0; bootstrap suite has 8 old errors and 1 hanging test (same on HEAD copy, no regression); door as a whole not proven |
+| Orphan process | `TaskStop` removed the bash wrapper while the python child survived and held files; found via Win32_Process |
+
+## 5. Patterns
+
+P1. Before naming a cause, count the blocked set by cause. An external gate (captcha) at 5% does not explain a stall.
+
+P2. Profile before optimising. A per-process cache in a CLI that starts a new process per call is a cold cache every time.
+
+P3. Separate pool size from selection. A large fresh pool with a low rate points at selection, deferral and unanswered questions.
+
+P4. Detection without a selection lane produces zero applications for a known class. Give each class a share and a per-company cap.
+
+P5. Set quotas from the platform's real limit. A rate written in code against a weekly cap of 10 produces empty runs.
+
+P6. A guard failure code must not kill the warm server that hosts every other guard.
+
+P7. Bench through the live entry and the live config. A bench that returns 0 bytes in 200 ms is a missed entry point.
+
+P8. Read sync delivery on the receiver. Sender completion and pending counts describe the sender only.
+
+P9. A healer returns a distinct non-zero code on an empty or wrong path. An empty path that prints "0 left" is a false zero.
+
+P10. A rule removed during compression reads as an invention to later agents. One source of truth, and presence counters are not compliance counters.
+
+P11. A rule placed only at the top of a long prompt fades; a short tail anchor via one hook beats editing hundreds of files.
+
+## 6. Not verified
+
+Search red probe and 3 new tests; full `brain_ask` after the last edit; night wave version after the anti-abuse edit; own A/B for the role anchor; AI-trap forks without LLM/AI/bot words; chunking on gold-184; who removed the old sync pipes; Star block in a real browser; WA door full bootstrap and Codex VERIFY.
+
+## 7. Slips logged
+
+First explanation stated before measurement in several sessions; bench past the live entry; wrong attribution of the ZBook speed-up; healer one-liner with an empty path; first stamp edit attributed a ban to the owner; MOC line appended after BUSY rc=7; until-loop matched itself via `pgrep -f`; superfluous "create an account?" question.
+
+## 8. Owner quotes
+
+"30 days non-stop, quality, CV for every vacancy, do a recall". "We write all the letters together, you're my tool."
+
+## 9. Source note
+
+No canon beats for 28.11; the chapter is built from retros only (27 retros, 5 sensitive retros not used: personal contacts, a live person's profile, another person's income, CRM details, people from private meetings). Owner quotes are short and taken from the retros.
+
+Sources: 27 retros, 5 sensitive not used, no canon beats.
+
+✍️ Написано: Claude Opus 5.5
