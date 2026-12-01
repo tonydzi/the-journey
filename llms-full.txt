@@ -1,6 +1,6 @@
 # THE JOURNEY - full machine book (llms-full.txt)
 # Dry dev-log of the whole journey, one day per section. Human chapters: *.ru.md / *.en.md
-# Auto-concatenated from 156 daily .dev.md files. Story canon: canon/README.md
+# Auto-concatenated from 158 daily .dev.md files. Story canon: canon/README.md
 
 
 == 2026-05-27.dev.md
@@ -24516,5 +24516,393 @@ First explanation stated before measurement in several sessions; bench past the 
 No canon beats for 28.11; the chapter is built from retros only (27 retros, 5 sensitive retros not used: personal contacts, a live person's profile, another person's income, CRM details, people from private meetings). Owner quotes are short and taken from the retros.
 
 Sources: 27 retros, 5 sensitive not used, no canon beats.
+
+✍️ Написано: Claude Opus 5.5
+
+
+== 2026-11-29.dev.md
+
+---
+title: "Day 179 - 2026-11-29: no and build-it-ourselves rested on one surface; a search snippet cleared an X scraper its own README forbids, a second-hand BIP-360 summary claimed PQ signatures, our own render script hid an existing MIT plugin, and a v8 canon lost to no-rules because its skill links were opened 0 times"
+date: 2026-11-29
+day_index: 179
+week: 26
+month: "november-delivery"
+lang: en
+kind: machine
+voices: [mike]
+audience: llm
+tags: [two-surfaces, primary-source, snippet-vs-readme, raw-source-in-podcast, bip-360-p2mr, foreign-file-rewrite, judgement-vs-model, canon-compression, door-lines, single-run-score, existing-code-first, duplicate-pr-guard, seed-queued-for-done-work, mutation-tests, ci-pending, screenshot-claims, manifest-scan-coverage, spec-vs-disk-drift, recall-before-fanout, unverified-numbers]
+---
+
+# Day 179 - 2026-11-29: no and build-it-ourselves rested on one surface; a search snippet cleared an X scraper its own README forbids, a second-hand BIP-360 summary claimed PQ signatures, our own render script hid an existing MIT plugin, and a v8 canon lost to no-rules because its skill links were opened 0 times
+
+Dev-log form. Assembled from retros only (9 retros, 2 personal retros not used); no canon beats for 29.11 (section 8). Numbers only from the retros and the day digest.
+
+Defect: a negative or build decision ("no", "not fit", "no code exists, write our own") and a closure claim ("done", "ready") are made on a single surface. Variants: search snippet over the source README, second-hand summary over the raw spec, own repo over an external search, one manifest over all manifests, a description of an artifact over the artifact.
+
+Position on the line: 175 the green was looking the wrong way; 176 the fix landed in a file nobody reads; 178 the first explanation was almost always wrong; 179 no and build-it-ourselves rest on one surface. Last day of week 26.
+
+## 1. Main cases
+
+### 1.1 Video editor: own --raw vs existing plugin
+
+| Item | Fact |
+|---|---|
+| Surface 1 | `render_short.py`: word-level captions present; pause cutting and loudnorm absent |
+| First claim | "no code exists, write our own `--raw`" (wrong) |
+| Surface 2 | MIT repo video-reactor, 0 stars, last push 27.11, found in the author's TG channel |
+| Author's measurement | 13 min -> 10:40, 93 cuts; 7 min -> 5 reels |
+| Decision | adopt its plugin; own `--raw` cancelled |
+| Open | no run: no ffmpeg, no raw recording on the machine; numbers are the author's |
+
+### 1.2 Apify deep research and podcast
+
+| Item | Fact |
+|---|---|
+| Recall | finished DR from 12.11, quorum 4/6; no repeat fan-out, delta only |
+| Review errors (4) | X tweet-scraper marked fit for monitoring from a snippet, actor README forbids it; Starter is $19; incident date 20.11; TikTok/Reels missing |
+| Podcast leak | raw REPORT loaded into NotebookLM (14 sources, 1 episode done, 2 queued); replaced with a clean pack |
+| Decision | Apify = fallback only where our collector hits login / anti-bot / proxy |
+| Panel | 6/6, $0.031, accepted 5, rejected 3 |
+| Open | pack v2 not built, pilot not run |
+
+### 1.3 Quantum threat to BTC
+
+| Item | Fact |
+|---|---|
+| Inputs | 6 web searches, report v1, audio v1 |
+| Error | 12:31, two reviewers: BIP-360 described with PQ signatures |
+| Primary source | raw BIP v0.12.1: BIP-360 = P2MR without PQ signatures |
+| Fix | 7 places, v2 built |
+| Foreign write | 13:31 Codex rewrote a report.md it did not own, against the agreement, and removed the opinion the owner asked for |
+| Restore | opinion returned as a block "judgement, not model" |
+| Conclusion | secp256k1 break in 1-2 years not expected: ~1200 logical qubits needed, best 48-100; 6-7 M BTC exposed |
+| Panel | 6/6, $0.033, accepted 5, rejected 2 |
+| Open | audio v2 not listened (no ffmpeg / STT) |
+
+### 1.4 CLAUDE.md comment and v8 exam
+
+| Item | Fact |
+|---|---|
+| Canon size | 133 lines, 65.8 KB; 64 lines >100 chars; max 1894 |
+| Duplication | 4th pass on the topic (20.11, 23.11, 27.11, 29.11); v8 draft (18.6 KB) already existed |
+| Exam set 1 | v8 12.5/20 |
+| Exam set 2 | v8 7.5/20; no rules 8.5; full 97 KB canon 20 |
+| Skill links | opened 0 times |
+| Decision | v8 not rolled out; return door lines for 30 losses and retake |
+| Caveat | one score, one run |
+
+### 1.5 mcp-memory-service issue 1506 part 2
+
+| Item | Fact |
+|---|---|
+| Existing work | PR 2148 opened 28.11 by another session |
+| Duplicate | not opened (limit 2 PRs per large repo) |
+| Fix | P1 review remark closed: resend after idle longer than the window |
+| Tests | 2 new red tests; 3 mutants red; 12 tests in file; 350 passed + 5 skipped in neighbours; ruff clean |
+| Class | seed-queued-for-already-done-work repeated (4/3) after closure on 09.11 |
+| Open | CI at retro time: 10 passed, 12 pending, 0 failed |
+
+### 1.6 Five skill sets from a tweet
+
+| Item | Fact |
+|---|---|
+| Source | post = two screenshots |
+| Repos | 5 found; DR 5/5 via API |
+| Claims | stars understated for all five; "18M installs" and "128 Cloudflare repos" not confirmed |
+| Canaries | 3 of 5 probed: 2 PASS, 1 BLOCKED (no Node) |
+| Drift | drift-report: SPEC.md says "do not install", binary installed |
+| Scan coverage | first scan only plugin.json; re-scan package.json, toml, settings.json: clean |
+| Panel | 6/6 in 64 s, accepted 3, rejected 3 |
+| Pair | "Claude + Codex": Codex silent 4 h, Antigravity did the work |
+
+### 1.7 Info-business and bloggers
+
+| Item | Fact |
+|---|---|
+| Start | schedule 06:44 PST; retro 10:47 |
+| Recall | yesterday's session found; no repeat |
+| Math | 10 000 x $10 = $100K; 30 M rubles needs ~33 000 paying |
+| Churn | beehiiv AI niche 13.3%/month |
+| Bloggers | RU ~30, EN 28 |
+| Check | panel of six not run (0/6); replaced by Codex check and Antigravity panel |
+| Loop | third /QQQ cancelled as idle |
+| Open | numbers not re-checked |
+
+## 2. Surface map
+
+| Case | Surface 1 | Surface 2 (primary) | Artifact state |
+|---|---|---|---|
+| Editor | own `render_short.py` | external MIT repo + author measurement | chosen, not run |
+| Apify | search snippet | actor README | clean pack in; v2, pilot open |
+| BTC | second-hand summary | raw BIP v0.12.1 | v2 built; audio unheard |
+| Canon | single-session comment | 3 prior passes + v8 draft | exam 1 run; rollout stopped |
+| PR | task queue | open PR 2148 | P1 closed; CI pending |
+| Skills | screenshots, plugin.json | API, all manifests | 2 PASS, 1 BLOCKED, 2 unprobed |
+| Info-biz | scheduled start | RECALL of yesterday | numbers unchecked |
+
+## 3. Patterns
+
+P1. A "no" or "unfit" needs the primary source. A search snippet about an actor is not the actor's README.
+
+P2. Before "no code exists, build our own", search outside our own repo. Our own script lacking a feature says nothing about the ecosystem.
+
+P3. Check a protocol claim against the raw spec text and its version. A second-hand summary carried a wrong BIP-360 description through 7 places.
+
+P4. A podcast or downstream artifact inherits its source. Check what file was loaded, not the report's status line.
+
+P5. A file owned by another agent is not rewritten without agreement. Owner-requested opinion lives in a labelled block "judgement, not model".
+
+P6. Compressing a prompt by moving rules into linked files only works if the model opens the links. 0 opens means the rules are gone; v8 scored below no-rules on set 2.
+
+P7. One run gives one score. Decisions on it are labelled as such and retaken.
+
+P8. Before opening a PR, look for an open PR on the same issue. The duplicate guard held; the upstream queue class still repeated.
+
+P9. CI with pending checks is not closed. 0 failed with 12 pending proves nothing yet.
+
+P10. Claims in screenshots are checked through the API. All five star counts were off.
+
+P11. A scan over one manifest type is partial coverage. Name the covered set.
+
+P12. A spec that says "do not install" and a binary on disk are two surfaces; drift-report reads both.
+
+P13. RECALL before a fan-out. Two fan-outs avoided in one day.
+
+## 4. Not verified
+
+Apify pack v2 and pilot; audio v2 on BTC; exam retake with door lines and repeated runs; video-reactor plugin run on our recording; CI on PR 2148 (12 pending); 2 unprobed skill sets and the Node-blocked one; info-business numbers.
+
+## 5. Slips logged
+
+"No code exists" stated after one surface; X scraper cleared by snippet; raw REPORT loaded into NotebookLM; BIP-360 described with PQ signatures; foreign report.md rewritten and owner opinion removed; 4th duplicate pass on the canon topic; first skills scan limited to plugin.json; planned review pair silent 4 h; panel of six not run for info-business.
+
+## 6. Owner quotes
+
+None in today's retros.
+
+## 7. Week 26 close
+
+Last day of week 26. The line of the week runs from measuring before treating to checking the surface a claim rests on.
+
+## 8. Source note
+
+No canon beats for 29.11; the chapter is built from retros only (9 retros, 2 personal retros not used: a hardware purchase and a booking).
+
+Sources: 9 retros, 2 personal not used, no canon beats.
+
+✍️ Написано: Claude Opus 5.5
+
+
+== 2026-11-30.dev.md
+
+---
+title: "Day 180 - 2026-11-30: a decision without an executor does not get executed; the 23.11 sgm positioning decision produced only badges in a week, approval.py ask registered a question that was never delivered (178 min silence), a TASK went to a nonexistent path, and a hub copy of a tool overwrote an edit"
+date: 2026-11-30
+day_index: 180
+week: 27
+month: "november-delivery"
+lang: en
+kind: machine
+voices: [mike]
+audience: llm
+tags: [decision-without-executor, checker-seeds-executor, registered-not-delivered, approval-delivery-gap, approval-cap, reply-listener-missing, task-nonexistent-path, done-without-deps, slop-gate, tier-2-hold, queue-wrong-interpreter, telethon-missing, two-copies-one-tool, gate-in-send-path, ai-disclosure-patch, length-gate, swallowed-read-error, gate-coverage-1-of-6, stale-memo-cells, test-scope-mismatch, asr-bench, metal, cold-memory-cards, jaccard-twins, model-exam, crm-share-metric, rrf, reranker-without-model, chunk-size, rule-position, fake-notebook-ids, false-done-size-check, raw2shorts, canon-compression-cut]
+---
+
+# Day 180 - 2026-11-30: a decision without an executor does not get executed; the 23.11 sgm positioning decision produced only badges in a week, approval.py ask registered a question that was never delivered (178 min silence), a TASK went to a nonexistent path, and a hub copy of a tool overwrote an edit
+
+Dev-log form. Assembled from retros only (41 retros, some personal and third-party retros not used); no canon beats for 30.11 (section 9). Numbers only from the retros and the day digest.
+
+Defect: a write is taken for an execution. Variants: a decision recorded with no named executor, a question registered with no delivery, a task sent to a path that does not exist on the target, an edit made in one copy and erased by another, an instrument wired into one door of six, a queue that stays "scheduled" while every run fails.
+
+Position on the line: 178 the first explanation was almost always wrong; 179 before "no" walk two surfaces, before "closed" open the artifact; 180 a decision without an executor does not get executed, and "registered" does not equal "delivered".
+
+## 1. Main cases
+
+### 1.1 sgm-1000: a decision with no executor
+
+| Item | Fact |
+|---|---|
+| Stars | 17 -> 18 (external 16) |
+| Unique visitors | 73 -> 86 |
+| Clones | 1295 -> 661 |
+| PyPI 7d | 250 -> 94 -> 71 |
+| Decision 23.11 | "rewrite the positioning" |
+| Executed | no; since 23.11 the repo got only badges |
+| Root | the weekly check recorded the decision and assigned no executor |
+| Fix | the check that makes a decision now places the executor seed itself |
+| Seeds placed | 2 |
+
+### 1.2 sgm README first screen
+
+| Item | Fact |
+|---|---|
+| PR | new README first screen: "who and why" line, neighbours table, install above GIF |
+| Commits | 2; waiting for review |
+| Panel | 6/6 for $0.04 |
+| Catch | cognee and basic-memory cells taken from the 19.10 memo, not from live READMEs |
+| Drift | cognee runs locally without a key since 30.11 |
+| Tests | 59 passed; they check Python pinning, not README text |
+
+### 1.3 approval.py ask: registered, not delivered
+
+| Item | Fact |
+|---|---|
+| Contract | `approval.py ask` only registers the question; delivery is the caller's job |
+| First question | about a reply to an email; registered, never delivered |
+| Silence | no owner answer for 178 min |
+| Outbound | nothing went out (Tier-2 hold worked) |
+| Cap | another session: approval cap 6/5 rejected a question |
+| Listener | the node has no listener for replies in the approval chat |
+
+### 1.4 YouTube: two channels, a TASK to a nonexistent path
+
+| Item | Fact |
+|---|---|
+| Channels | 305 subscribers and 8.97K |
+| Old handle | in 130+ emails; returns 404 |
+| Gate | public actions wait for APPROVED |
+| Test design | A/B, 8 weeks, 2x threshold |
+| TASK | sent to a node where the path does not exist; cancelled |
+| Audio count | 0 of 161 in place, 24 taken |
+| Retro panel | "done" not proven: no PIL and no ffmpeg on the machine |
+| After fix | live render 35.6 min in 27 s |
+| Shorts | slop_ok 0/10 |
+
+### 1.5 Warm CRM mailing and the Telegram post queue
+
+| Item | Fact |
+|---|---|
+| Target | 20-50 warm messages/day |
+| Contacts | 83 465 rows; 2 567 with >=30/>=30 messages |
+| Read | tails of the 150 deepest threads |
+| Layer A | 93 clean |
+| Layer B | 44 with a tail of 3-12 unanswered messages from us |
+| Excluded | 13 |
+| Gate | send only after owner "+" (Tier-2); status PARTIAL |
+| Telegram queue | stuck 31+ h; job runs under system python3 without telethon |
+| Posts | reached 3 of 7 platforms (X, Mastodon, Bluesky) |
+
+### 1.6 Lead cards: two copies of one tool
+
+| Item | Fact |
+|---|---|
+| People cards | 20 212 |
+| CRM leads | 14 190 |
+| Style fields | nowhere |
+| Audit | `lead_card_audit.py`: 1142 candidates with card and style; 1099 on default |
+| Root | two copies of one tool; the hub copy overwrote the edit |
+| Fix | style gate inside `safe_send.py` (the send path) |
+| Live panel run | phrases like "I am Anton's neural network" passed where AI disclosure is banned |
+| Open | word patch waits for merge |
+
+### 1.7 Message length gate: 1 of 6 doors
+
+| Item | Fact |
+|---|---|
+| Limits | DM <=240 chars (target 140); group <=7 words; open AI voice 400 chars / 15 words |
+| Registry | 22 channels |
+| Instrument | `msg_length_gate.py`; test 19/19 |
+| Codex review | BLOCK, 5 points the green test did not see; main: code swallowed a card read error |
+| Panel 6/6 | instrument wired into 1 outbound door of 6 |
+| Effect | on lead replies not measured; harvest 30.12 |
+
+## 2. Speech, memory, retrieval
+
+| Case | Fact |
+|---|---|
+| ASR bench | 12.54 min (752 s) RU podcast; 16 GB GPU 7.27 s (103x) turbo, 20.15 s (37x) large-v3; Mac M4 Max 63.17 s (11.9x) and 279 s (2.7x); identical text, 10 877 chars |
+| Metal | Mac sped up 2.22x (140 -> 63 s) |
+| ASR fleet | test 33/33 on 3 nodes; 2 night breakages fixed at the root |
+| Podcast essence | limit 12 -> 30; digest class moved to free subscriptions; semantic TF-IDF relink 705 of 1189 digests, 0 failures |
+| Cold memory cards | 24 queries, 5 slots: 5 fresh + 0 old 62.5%; 3 + 2 87.5-91.7%; 0 + 5 25% |
+| Noise | without a filter 18 questions pull 90 noise cards |
+| Fix | word overlap threshold (Mem0 idea) + twin filter Jaccard < 0.65 (Zep idea); tests 31/31 |
+| Routine family passport | 1775 routines; orphan sheet 806 -> 86 -> 20 rows |
+| Memory authors outreach | 12/12 sent; in:sent check before send prevented duplicates |
+| RRF four retrievers | 184 questions, nDCG@12: semantic 0.635, BM25 0.708, graph 0.010, time 0.099 |
+| BGE reranker | without 0.698, with 0.607-0.6225 |
+| False green | first three reranker runs had no model (`+ none` in header) |
+| Chunk size | 1500/200 0.832; 500 0.880 (p=0.049, fragile); hybrid 0.908 vs 0.918 (p=0.73); answerer reads top 8 |
+| Rule position | Haiku start 9/10, middle 1/10, end 10/10; Sonnet middle 10/10 |
+| Memory index | 22 703 of 25 000 bytes |
+| Decision | forgettable rules move to the start of the file |
+
+## 3. Models, metrics, canon
+
+| Case | Fact |
+|---|---|
+| Model exam | 4 series, 6084 answers |
+| 100 questions | Gemini Neon Medium 93; Sonnet 5.5 High 92; Opus 5.5 Medium and Neon Low 96.9 each |
+| Best value | Hydrogen Low 93.8 at $1.50/$7.50 |
+| Tiering | 3-tier LLM scheme rejected; 5 tiers adopted on live prices |
+| FAQ | rebuilt into 145 items from 871 stuck questions |
+| Canon | 4 edits (v7.16.0) |
+| Breakage | NotebookLM cookie (CSRF) |
+| CRM share metric | 49 817 session files; week 19% (123/515), month 7%, all history 3%; target 90% |
+| By agent | Codex 39% vs Claude 11% |
+| Metric fixes | 3; v1 counted grep/sed/scp as use (174 of 587) |
+| Blind spot | 541 MCP calls without chat_id |
+| Canon bloat voice note | already done in v7.15.0: exam 500 lines x 10 models; 120 765 -> 62 069 bytes (-48.6%) |
+| Compression loss | in v7.16.0 compression cut a live owner order |
+
+## 4. Content pipelines
+
+| Case | Fact |
+|---|---|
+| Podcasts | 10 new RU (Signal circle); 4 of 7 notebook IDs in the orders were invented |
+| False DONE | check "bytes > 1 MB" accepted an old draft from an empty notebook; 60 min lost |
+| Fix | `teach_gen_one.sh` exits 76 on zero new audios |
+| Open | sound not listened to |
+| Alpha deck | deck said "Carbon on Low"; 28.11 summary: Carbon Low 48/100, Medium 96.9/100; fixed in 5 copies; use in the call not confirmed |
+| Raw2shorts | 37-min EN podcast -> 5 clips 25-38 s in 120 s; two-model review found 7 bugs, 7 fixed |
+| Own slip | fix error passed selftests 1-5, caught by test 6; final 6/6 |
+| Blocker | needs a real owner recording |
+| Canonical article part 2 | recount from JSON snapshot 1431/4998 passed (28.6%); 27.11 note was wrong (Opus 61.4% vs 47.6%); part 1 longread already published 18.11; duplicate built and fixed; not published |
+
+## 5. Patterns
+
+P1. A decision is not finished until it names an executor. The step that decides also places the seed.
+
+P2. Registering a question is not delivering it. If the registry tool does not deliver, the caller must, and a reply listener must exist on the node.
+
+P3. A cap that rejects a question is a delivery failure of its own; it needs to be visible to the caller.
+
+P4. Before sending a TASK, check that the path exists on the target node. A registered send with no runnable target is a cancelled send.
+
+P5. "Done" for a render requires its dependencies to be present and a live run to complete.
+
+P6. A queue that fails on every run under the wrong interpreter still reads "scheduled". Count delivered platforms, not queued ones.
+
+P7. Two copies of one tool are two executors with no agreement; the last writer wins. Put the gate into the single send path.
+
+P8. A green test that does not cover the error path misses swallowed errors. External review finds what the test scope excludes.
+
+P9. Count the doors an instrument is wired into. Coverage 1 of 6 is the headline number, not the test count.
+
+P10. Comparison tables must be built from live sources, not from an old internal memo.
+
+P11. Check the run header before trusting a score. A reranker run with `+ none` is a run without a reranker.
+
+P12. A size threshold is not a freshness check. An old draft can pass "bigger than 1 MB".
+
+## 6. Not verified
+
+Owner answer on the email question; approval reply listener; the four platforms beyond X, Mastodon and Bluesky; five outbound doors past the length gate; merge of the AI disclosure word patch; review of the sgm README PR; effect of the length gate on lead replies (harvest 30.12); podcast sound; whether the Alpha deck went into the call; Raw2shorts on a real owner recording; publication of article part 2.
+
+## 7. Slips logged
+
+Decision recorded without an executor (23.11); approval question registered and not delivered; TASK sent to a nonexistent path; "done" claimed for a render without PIL and ffmpeg; edit overwritten by the hub copy; card read error swallowed by the length gate; neighbours table from a stale memo; three reranker runs without a model; invented notebook IDs; size-based DONE accepting an old draft; own fix error caught only by test 6; a duplicate longread built for an already published part.
+
+## 8. Owner quotes
+
+No verbatim owner quotes in the day digest.
+
+## 9. Source note
+
+No canon beats for 30.11; the chapter is built from retros only (41 retros; some personal and third-party retros not used: a vehicle deal, a podcast guesting tracker letter, a pitch reply, an intro letter to a third party, a reply to an outside lawyer, a group thread with no reply, a traffic creator profile, an audience swap retro, a research note on calling agents, European routes, a group call follow-up).
+
+Sources: 41 retros, some personal and third-party not used, no canon beats.
 
 ✍️ Написано: Claude Opus 5.5
