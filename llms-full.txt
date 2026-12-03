@@ -1,6 +1,6 @@
 # THE JOURNEY - full machine book (llms-full.txt)
 # Dry dev-log of the whole journey, one day per section. Human chapters: *.ru.md / *.en.md
-# Auto-concatenated from 158 daily .dev.md files. Story canon: canon/README.md
+# Auto-concatenated from 160 daily .dev.md files. Story canon: canon/README.md
 
 
 == 2026-05-27.dev.md
@@ -24904,5 +24904,477 @@ No verbatim owner quotes in the day digest.
 No canon beats for 30.11; the chapter is built from retros only (41 retros; some personal and third-party retros not used: a vehicle deal, a podcast guesting tracker letter, a pitch reply, an intro letter to a third party, a reply to an outside lawyer, a group thread with no reply, a traffic creator profile, an audience swap retro, a research note on calling agents, European routes, a group call follow-up).
 
 Sources: 41 retros, some personal and third-party not used, no canon beats.
+
+✍️ Написано: Claude Opus 5.5
+
+
+== 2026-12-01.dev.md
+
+---
+title: "Day 181 - 2026-12-01: a skill on the shelf never fires; red-green-gate scored 99% over 800 eval runs with the skill text pasted into the task, a live probe without the paste called it 0 of 3, three canon lines gave 3 of 3; tests written by the code's author, Syncthing 300 s delay, own checks counting the wrong thing"
+date: 2026-12-01
+day_index: 181
+week: 27
+month: "november-delivery"
+lang: en
+kind: machine
+voices: [mike]
+audience: llm
+tags: [eval-vs-live, pasted-skill-text, skill-never-invoked, canon-delivery, breaker-panel, non-independent-pairs, holdout, tests-by-another-model, author-selftest-not-counted, mutants, single-door-outbox, syncthing-fswatcher-delay, rest-db-scan, one-surface-conclusion, browser-eval, stagehand-overhead, checks-written-before-run, substring-vs-exact, obsidian-skill-tie, author-biased-metric, verdict-before-reason, remeasure-same-bank, zero-of-fifty, llm-rail-limits, python-3-9-syntax, task-without-path, relink-timeout]
+---
+
+# Day 181 - 2026-12-01: a skill on the shelf never fires; red-green-gate scored 99% over 800 eval runs with the skill text pasted into the task, a live probe without the paste called it 0 of 3, three canon lines gave 3 of 3; tests written by the code's author, Syncthing 300 s delay, own checks counting the wrong thing
+
+Dev-log form. Assembled from 21 retros (5 personal retros not used) and one canon beat (section 9). Numbers only from the retros, the day digest and the beat.
+
+Defect: the measurement setup supplies what real use does not. Variants: skill text pasted into the eval task while a live agent never invokes the skill; tests written by the author of the code; checks written by the same hands as the run; a remeasure on the same bank read as independent; 0/50 read as 0%.
+
+Position on the line: 180 a decision without an executor does not get executed; 181 a green eval number does not mean the thing works in real life.
+
+## 1. Main cases
+
+### 1.1 red-green-gate: eval green, live 0/3
+
+| Item | Fact |
+|---|---|
+| Task | install a TDD skill, build our own, test both on 10+ models and 100+ tasks, podcast |
+| Dedup | neighbour session already ran a 2-arm A/B; its bank and grader reused read-only; arms 3 and 4 added |
+| Shelf | `osmani-tdd` (original, manual call only); `red-green-gate` (ours, 4 KB) |
+| Main run | 800 runs, 12 configs, 4 providers |
+| Main scores | baseline 90%, osmani-tdd 87.5%, Pocock 52.5%, ours 99% |
+| Holdout | 144 runs, README contract: 77.1 / 87.5 / 97.9% |
+| Pairs ours vs baseline | 19/1 |
+| Extension | Antigravity: 1520 runs, 11 providers, same conclusion |
+| Breaker panel | 6/6, passed=true |
+| Accepted | contradictions inside the skill, fixed in v1.1.0, holdout 48/48 |
+| Accepted | pairs not independent (by module p 0.012 and 0.002) |
+| Accepted | "wrote tests" measures only test file presence; holdout not fully independent |
+| Accepted | superiority over osmani-tdd on holdout not proven (p 0.125) |
+| Live probe | `claude --print` without pasted skill text: skill never invoked, no tests written, 0/3 |
+| With rule | three lines of rule in the system prompt: 3/3 |
+| Root | in the eval the skill text was given inside the task; on the shelf the agent never calls the skill |
+| Fix | delivery = a canon line or a hook; line for canon section 4.3 proposed, waits for owner "+" |
+| Limits | live sample 3 + 3; conclusion limited to autonomous mode |
+| Rejected | "Pocock not comparable in autonomous mode": the conclusion is scoped to autonomous mode and says so |
+| Podcast | 2 RU episodes; public notebook sharing blocked for automation |
+
+### 1.2 Tests written by another model
+
+| Item | Fact |
+|---|---|
+| Owner words | "улучшай, делай тесты"; "в скольких LLM ты сделал тесты?" |
+| Honest answer | one; code and 12 tests by the author, outside review only from Mistral |
+| New owner rule | tests are written by a different model; the code's author does not write them |
+| Outside review v1 | 7 rails ordered; 4 answered (Grok 733 s, Gemini 317 s, Antigravity 316 s, Mistral 72 s) |
+| Missed | GLM empty; Muse quota until 07.12; Omniroute HTTP 400; Codex operator pause |
+| Holes found | 10, incl.: up to 5 duplicates on transport failure; text 4097-12000 chars never sent; valid request without DB row marked defective; `--dry` inside message text made it a dry run |
+| Mutants | 13 broken copies, 13 red |
+| Author selftest | 28/28; not counted as tests under the new rule |
+| Tests by another model | Mistral only: 27 tests, 22 green, 5 red, all 5 the tests' own fault; no real holes found |
+| Reorders | 3 rounds: Grok time limit x3; GLM 3 bytes x2; Antigravity empty x2; Gemini daily quota |
+| Status | debt marked ⚠️ |
+
+### 1.3 One door into Telegram; Syncthing 300 s
+
+| Item | Fact |
+|---|---|
+| Bus numbering | `0x` service, `1x` everything else; three digit numbers removed |
+| Outbox | `tg_out.py` writes a request file; CRM worker sends; scheduler task every minute |
+| Volume | 602 requests sent, 0 duplicates; later 613; 300/300 in measurement |
+| Before fix | hub 2 s avg; one Mac 351-399 s; another Mac 536-585 s |
+| Root | Syncthing `fsWatcherDelayS=300` before handing out a new file |
+| Fix | `tg_out.py` asks its own Syncthing to scan the subfolder (`rest/db/scan`) |
+| After fix | hub median 1.8 s, worst 6.1 s; Mac batch of 100 in 50 s arrives in 87-139 s; single 14 s |
+| Worker loop 46 s | hub median 2.3 s; Mac batch about 62 s |
+| Slip | "basic groups have no links" concluded from 1 account of 4; owner called it heresy; all accounts gave 6 links |
+
+### 1.4 Browser eval: checking the checks
+
+| Item | Fact |
+|---|---|
+| No-LLM pass | 27 URLs x 4 engines: Firefox 22, Browserbase 20, Chromium 18, Chrome 18 |
+| Rows | 847 raw, 582 measured |
+| PASS | browserbase 34/36; local-firefox 42/45; local-chrome 35/43; local-chromium 190/221; stagehand-local 170/216; stagehand-bb 16/21 |
+| reCAPTCHA v2 demo | Browserbase Free 4/4; local 0 |
+| Indeed, Reddit | Firefox 3/3 and 3/3; whole Chromium family blocked |
+| Stagehand vs bare agent | 164 vs 170 of 177 pairs (p=0.263); input tokens x6.7; median 20.8 s vs 14.4 s |
+| Check rounds | 32 agents; panel; 56-agent fact check; second panel found 7 holes -> v2.3 |
+| Recount v2.3 | no outcome changed |
+| Own check defects | twice: substring instead of exact match; wrong page |
+| Model top | tie 13/13 across several GPT and Claude configs |
+| Slip | owner asked to press Copy; owner called it heresy; key moved via clipboard into the secrets file; the chat never saw it |
+| Outputs | article EN+RU, podcast RU; publication waits for "+" |
+
+### 1.5 Obsidian skills: an honest tie
+
+| Item | Fact |
+|---|---|
+| Setup | 100 live requests; 1200 calls (1196 answered); 12 configs; 3 arms |
+| Syntax | no skill 93.3%, original 98.6%, ours 99.0%; ours vs original p=0.61 (tie) |
+| Error free files | 57 / 90 / 90% |
+| Own rules (conv) | 20.6 / 26.9 / 99.6%; biased by construction (request author = skill author) |
+| v1.1 | two v1.0 holes taken from the original; rerun 398/400, p=0.87 |
+| Decision | keep ours, do not install the original |
+| Side slip | waiting via `pgrep -f` matched its own shell; 10+ min idle |
+
+### 1.6 adversarial-verify 1.0.1: verdict before reason
+
+| Item | Fact |
+|---|---|
+| Root | answer format put `verdict` before `reason`; 2 of 5 false confirmations contradicted their own reason |
+| Fix | order reason -> exploit -> verdict |
+| Result | 284/300 answers; false alarms 3.4% (5/147) -> 0% (0/143); recall 82.5% -> 85.8% |
+| Pairwise | vs v0.3 13:3 (p 0.021); vs Cloudflare skill 33:1 |
+| Panel caveats | remeasure on the same bank checks the fix and is not independent; "0% FPR" = 0/50, upper 95% bound about 7.1% |
+| Decision | 1.0.1 on the shelf; Cloudflare skill not installed; "2 of 2 different vendors" rule kept |
+| Open | no third independent bank |
+
+## 2. Infra and rails
+
+| Case | Fact |
+|---|---|
+| LLM rails | panel 0/6 in two retros (daily key limit); Grok time limit; GLM empty or 429; Muse quota; Codex paused or silent; Gemini daily quota |
+| Build loop on Mac | system Python 3.9.6 fails on `ast.Match` in `tt_gate.py` and `list[str] \| None` in a test; fixed, test by Codex; mutant red 1/22; tests 22/22 on py3.9 and py3.12; 4 of 8 rails silent |
+| Nightly relink | killed by time limit at about 110 links; no log line; now daily 00:30 UTC, `--top 32`, 2 h limit; 93.6% queue leak from `_session-cards`; first night run 02.12 not proven |
+| Star dashboard | rebuild at 03:40 UTC (record said "04:20"); panel 0/6; backup subscription panel 3/3 NOT_OK; sync-conflict file on the hub (19 358 vs 9 377 bytes) waits for merge |
+| Telegram funnel | stuck since 30.11 on 13 cards; root: system python without telethon; 6 posts out; 7 outlets total, 3 waiting; a retry_after edit blocked by the safety classifier and left as is |
+
+## 3. Content, jobs, CRM
+
+| Case | Fact |
+|---|---|
+| Skill transplant | safe copier for outside skills; 5 commits; MIT; A/B/C eval on 18 skills; breaker panel not run (⚠️); review REQUEST_CHANGES; no final recheck |
+| YouTube lessons | corpus 2 186 videos; "3+ hours" 2.2x (claimed 2.6x); HeyGen avatars median 23 553 vs 56 646 for live EN |
+| Lesson 5 | 40 wrong fixes, 80 reviews; all 40 called BUGGY |
+| Lesson 6 | 25 bugs, 75 runs, all three agents 25/25; medians Claude Code 15.2 s, Codex 23.8 s, Antigravity 76.7 s; output tokens 12 604 / 914 / 517 |
+| Spec defect | no Python version in spec (3.10 syntax on 3.9) gave a false 0/8 |
+| Job boards | own collector 496/515 boards, Apify not needed; +2 boards, +165 roles; 7 slugs to PRUNED |
+| Task defect | task to the hub without a file path -> NEEDS-HANDS, about 1 h lost |
+| Audience swap | owner question answered "no"; same pass: strategy, 7 email templates RU+EN, 58 candidates (EN 30, RU 28), 2 audios; 0 emails sent before "+"; RU subagent ran 2 h 43 min against the fresh "DR = fan-out" rule |
+| CRM revival pilot | 150 contacts; Codex fixed gate (5/150 = 3.3%; 5% was wrong); Antigravity filtered 75/150; selection without send-log check; podcast came out EN for a RU brief |
+| Podcast check | finished episode 1412 s transcribed and tone checked; 4 junk sources removed (53 -> 49) |
+| Competence page | built with verified numbers; upload stopped by mode guard (public page about a person without "+") |
+
+## 4. Patterns
+
+P1. An eval that pastes the skill text into the task measures the pasted text. Add a live probe where the agent must invoke the skill on its own.
+
+P2. Delivery of a skill to an autonomous agent is a canon line or a hook. A shelf entry alone delivers nothing.
+
+P3. Small live samples (3 + 3) are only a signal; say so in the same sentence.
+
+P4. Tests by the code's author do not count as tests. Order tests from another model, then prove them with mutants.
+
+P5. When outside rails fail, mark the debt ⚠️ instead of filling it with the author's own tests.
+
+P6. A file sync layer has its own latency floor. Measure end to end per node, and trigger a scan instead of waiting for the watcher.
+
+P7. A conclusion from one surface (one account of four) is premature. Enumerate the surfaces first.
+
+P8. Checks are written by outside eyes before the run. Own checks drifted twice (substring vs exact, wrong page).
+
+P9. A metric whose requests were written by the skill's author is biased by construction; report it, label it, and do not decide on it.
+
+P10. Field order in an answer format shapes reasoning. Put reason and exploit before the verdict.
+
+P11. A remeasure on the same bank checks the fix. Independence needs a new bank.
+
+P12. Report 0/50 as 0/50 with its upper bound.
+
+## 5. Not verified
+
+Owner "+" on the canon line for `red-green-gate`; a large live probe instead of 3 + 3; tests from outside models other than Mistral; a third independent bank for `adversarial-verify`; the first nightly relink run on 02.12; merge of the sync-conflict dashboard file; skill transplant final recheck; outside facts in the extended TDD article; all publications (TDD benchmark, browser articles, audience swap emails, competence page, public notebook).
+
+## 6. Slips logged
+
+Eval number almost shipped as "the skill works"; tests written only by the author; conclusion from one account of four; asking the owner to press Copy; own checks counting a substring and the wrong page; `pgrep -f` matching its own shell; task to the hub without a file path; spec without a Python version; deep research run as own subagents instead of a fan-out; CRM pilot selection without the send log; podcast language mismatch.
+
+## 7. Owner quotes
+
+Verbatim from the retros: "улучшай, делай тесты"; "в скольких LLM ты сделал тесты?"; "сделал ли ты подкаст про обмен аудиториями". The word "heresy" was used twice as a one word verdict on a slip (one surface conclusion; asking to press Copy).
+
+## 8. Decisions
+
+- Bus numbers `0x` service, `1x` other; all Telegram output through `tg_out.py` and the CRM queue.
+- Tests are written by a different model.
+- Our Obsidian skill kept, original not installed.
+- `adversarial-verify` 1.0.1 shelved, Cloudflare skill not installed.
+- Apify not used.
+- Nothing outside without owner "+".
+
+## 9. Source note
+
+One canon beat for 01.12 (skill on the shelf never fires). 21 retros; 5 personal retros not used (medical, travel packing, three personal follow-up batches). Borderline retros used only as work episodes without personal or client details.
+
+Sources: 21 retros, five personal not used, one canon beat.
+
+✍️ Написано: Claude Opus 5.5
+
+
+== 2026-12-02.dev.md
+
+---
+title: "Day 182 - 2026-12-02: the sender writes the status, the receiver knows the truth; the hub was silent in the voice chat for 18 days after another session disabled its watchdog while fleet memory said it was on, the fleet book showed 200 suspect and 98 failed routines as working, six routines reported succeeded nightly with zero work, and bus_ping True meant only queued"
+date: 2026-12-02
+day_index: 182
+week: 27
+month: "november-delivery"
+lang: en
+kind: machine
+voices: [mike]
+audience: llm
+tags: [sender-side-status, accepted-not-delivered, watchdog-disabled-by-other-session, stale-fleet-memory, second-writer-no-lock, read-back-after-write, routine-without-permission-mode, succeeded-with-zero-work, manual-run-masks-scheduled, empty-run-watch, prose-to-code-locks, queued-is-not-delivered, worker-watchdog-missing, deploy-order-worker-first, service-event-not-message, letters-whitelist, status-instead-of-text, escape-after-split, code-gate-eval, contract-blind-spot, strict-veto-cost, holdout-needed, proofread-before-push, leader-list-order, windows-fcntl, byte-range-lock, bom-first-line, panel-layer-descent, incomplete-panel, asr-blind-judges, model-catalog-override, raw-search-vs-profile, log-event-as-downtime, csv-writer-regression]
+---
+
+# Day 182 - 2026-12-02: the sender writes the status, the receiver knows the truth; the hub was silent in the voice chat for 18 days after another session disabled its watchdog while fleet memory said it was on, the fleet book showed 200 suspect and 98 failed routines as working, six routines reported succeeded nightly with zero work, and bus_ping True meant only queued
+
+Dev-log form. Assembled from retros (41 retros, 7 personal and purchase retros not used) and 1 canon beat (code gate eval). Numbers only from the retros, the beat and the day fact sheets.
+
+Defect: a sender-side status is read as a receiver-side result. Variants: a watchdog off while memory says on, a sheet that says "working" because the last writer believed it, a scheduler that records "succeeded" for a turn interrupted on a permission prompt, a queue call returning True with no live worker, a bot replying "accepted" instead of the text, a review returning clean outside the scope of its contract.
+
+Position on the line: 180 a decision without an executor does not get executed, and "registered" does not equal "delivered"; 182 the sender writes the status, the receiver knows the truth.
+
+## 1. Main cases
+
+### 1.1 Hub silent in the voice chat for 18 days
+
+| Item | Fact |
+|---|---|
+| Cause | a session on a Mac, while moving the voice pipeline to another Mac, disabled the hub watchdog task |
+| Command | over ssh 13.11 23:49 UTC; task file written 14.11 01:32 |
+| Silence | 14.11 -> 02.12, 18 days |
+| Fleet memory | said "hub watchdog on"; was wrong; corrected |
+| Fix | single ear for the chat = n8n; node that wakes the hub with its own key; hub watchdog Telegram ear off by default (explicit flag to enable) |
+| Tests | 14/14; 10 mutants red; all-buses check 15/15 |
+| Panel | 18 rounds with edits; final gate MAX=⚠️ |
+| Live | not verified: zero real voice notes during the session; hub log shows only "ear off" ticks |
+| Side | copies of two voice scripts diverged between hub and Mac; old supervise test fails in blocks 5-7 as before; Claude Code CLI on the hub not logged in |
+
+### 1.2 Fleet book: "working" on 298 rows
+
+| Item | Fact |
+|---|---|
+| Order | owner: recheck everything done on 26.11, bring up all LLMs and links |
+| Fan | 6 checkers + 6 skeptics + critic = 13 agents; writer Codex (4 rounds), tests Antigravity, panel Codex + Antigravity + GLM |
+| Root | at 17:20 UTC the hub, as a second writer, rewrote the routines tab and appended 165 rows to the sessions tab |
+| Effect | 200 suspect + 98 failed routines shown as "working"; links became plain text |
+| Own bugs | 198 cells #ERROR! (name starting with "+"); 45% of descriptions were the rules block; "*/5" counted as 24 runs; failure reason read from a success line; a `.claude/` path taken for an AI routine |
+| After (20:53 UTC, read back) | sessions 40 073, errors 0, links 4 247 (was 1 311) |
+| Routines | 1 750: failed 136, suspect 216, working 668 |
+| Rules-block descriptions | 12 889 -> 0 |
+| Tests | 38/38; mutants 14/14 red; broken obsidian:// links 0 of 3 742 |
+| Open | hub writer not found (2 days of hub scripts searched); "one writer per tab" task sent to the bus |
+| Decision | Mac owns 4 tabs; hub writes only its own tab |
+
+### 1.3 Routines "succeeded" with zero work
+
+| Item | Fact |
+|---|---|
+| Symptom | six skill-distribution routines "succeeded" nightly since 25.11; queue and log unchanged since 24.11 |
+| Root | no permissionMode in the scheduled task definition; scheduled run in default mode; first command waited for Allow |
+| Termination | ~48 min later: "Request interrupted by user for tool use"; recorded as success |
+| Masking | manual Run now on 24.11 ran in Bypass and passed |
+| Fix | six routines recreated from a Bypass session (old disabled, not deleted) |
+| Watchdog | `routine_empty_run_watch.py`, twice a day; classes: stuck on prompt, died on limit |
+| First scan | 33 dead runs over 200 h |
+| Design turn | install check and run lock moved from routine prose into code (prove-install, receipt, lease) after 4 leaky rounds in prose |
+| Rounds | 26 fan rounds on code, 23 on texts |
+| Live | 6 plugins x Claude Code + Codex = 12/12 byte-equal; live run rejected one outside showcase (130 days without merges) |
+| Panel | MAX=⚠️; 2 outside families answered |
+
+### 1.4 Telegram buses through the CRM door; "queued" is not "delivered"
+
+| Item | Fact |
+|---|---|
+| Goal | nothing written to Telegram buses past the CRM |
+| Guard | 289 files: 286 violators + 3 door files; wide scan 448 |
+| Fork | one function, `bus_ping` |
+| After wave 2 | exceptions 15 (main), 36 (wide) |
+| Semantics | `bus_ping` True = request queued; delivery is the worker's job |
+| Gap | no "worker alive" watchdog; with a dead worker, buses stay silent until an alarm |
+| Deploy crash | sender switched before worker restart; old worker re-sent; 17 messages with a doubled tag in ~66 s, all sent |
+| Rule | worker first, sender second |
+| 3 h measurement | 71 hub messages via queue; letters bus 49 (median 13.0 s), telemetry bus 22 (median 3.1 s) |
+| Other nodes | 20 requests, median 99.5 s, max 605.7 s |
+| Unsent 24 h | 0 |
+| Refuted | plan estimate "Mac 10-60 s"; pair alarm bus stays direct |
+| Shared session id | orchestrator and executors share one session id; lock release removed executors' locks |
+| Letters bus | whitelist at the send door; one day of archive: 1 064 -> 96 stay, 968 go to telemetry |
+| Coordinator slips | asked "turn on?" instead of fixing; called a bus alive on service events with 0 messages |
+| Fix | freshness counts only real messages; Telegram service events are excluded |
+
+### 1.5 Voice chat: "accepted" instead of the text
+
+| Item | Fact |
+|---|---|
+| Owner rule | in any chat where voice becomes text, the text must be in the chat |
+| Root | after transcription the n8n branch sent only "Принял сообщение, работаю." to the chat; text went only to the Mac |
+| Evidence | 327 characters transcribed; the chat got the status |
+| Fix | 2 nodes added in parallel to the hub wake node; 2 unconnected nodes removed (blocked validator save) |
+| Tests | 9/9, then 16/16; mutants 5/5 red |
+| Live | voice 11:01:09 UTC, text 11:01:11 UTC; visible to 4 owner accounts |
+| GLM catch | HTML escaped after chunking; a chunk with `&` and `<` exceeded 4096 and was silently dropped |
+| Open | who removed the text after 24.11 is not established |
+
+### 1.6 Code gate eval, 420 cells
+
+| Item | Fact |
+|---|---|
+| Grid | 14 configurations x 10 tasks x 3 effort levels = 420 cells |
+| Yield | 516 attempts -> 342 live answers from 13 models -> 254 CONTEXT_PROOF; Codex xhigh 10/10 |
+| Strict veto | under 1-veto, the strict reviewer blocks 3 of 4 clean patches |
+| Blind spot | B02 Bearer token leak: 0/36 mentioned token/bearer/secret without security rules in the review contract |
+| Neighbour | 15/34 found unbounded `err_obj.read()` in the same task |
+| Verify-context tax | OpenAI 24/120 rejected (20.0%); 21/24 of those were accurate |
+| Rail defects | mistral-large returned only thinking in 24/30 cells; glm-5.3 stopped at one word in 24/30 |
+| 2-veto Cited | 100%/100% in-sample only (n=9); needs holdout >= 20 tasks; 1-veto stays |
+| Shipped | EN + RU longreads and harness in the public clawrush repository; public NotebookLM + 4 audio episodes |
+| Proofread | double proofread before push found 3 fact holes: 144 vs 96 repeats; 70% vs 23/30 = 76.7%; 15/34 wrongly credited to the token leak |
+| Panels | paid 0/6 (HTTP 402); subscription 3/5 |
+| Side | 12 scripts audited on 10 labs (120 calls, 107 CONTEXT_PROOF); 5 fixed, locally 5/5 |
+
+### 1.7 Bus orchestrator leader and Windows
+
+| Item | Fact |
+|---|---|
+| Finding (Codex) | leader depended on the order of the arms list; with one arm, a substitute outside the list was used |
+| Code rounds | 10; each found a real hole: order, invented substitute, constant on failure (second leader), ignored force flag, empty substitute, double failure, "flag not read" = off |
+| Windows | `import fcntl` crashed the module; msvcrt lock added |
+| Without lock | hub wrote 6 lines instead of 1 |
+| Byte 0 lock | locked readers (Permission denied); moved to byte 1<<30 |
+| Retro rounds | 6 more: settings reader swallowed read errors; Notepad / PowerShell 5.1 BOM ate the first line; UTF-16 and broken bytes gave defaults |
+| Rejected | strict getter: one broken byte would have zeroed settings for 203 scripts |
+| Accepted | drop only the line with broken bytes; then surrogateescape |
+| Hub ssh | stopped answering even `echo`; answered after 932 s of a run |
+| Result | 123 tests on the Mac OK; orchestrator flag off |
+| Panel observation | convergence goes down the layers: code -> settings reading -> test strength -> legacy behaviour of a shared module; stop at the legacy layer and name the reason |
+| Side | skill test: 13 models x 10 tasks, 11 of 13 scored 8/8 (test too easy) |
+
+## 2. Speech and voice buses
+
+| Case | Fact |
+|---|---|
+| ASR bench | 480 voice notes, 1000 min; blind LLM judges: ElevenLabs 327, OpenAI 51, tie 78, not judged 24 |
+| Last 2 weeks | 109 voice notes: 74 / 16 / 19 |
+| Empty answers | OpenAI 21 empty without error, 16 on real speech |
+| Owner decision | ElevenLabs primary, OpenAI fallback |
+| Caveat | judges read text without audio; win preliminary; real check = human listens to 20-30 notes |
+| Cleanup | outside model found 5 holes (sound marks passing as text); test 34 green, 8 mutants red; 469 bracket marks across 480 transcripts, 96 distinct |
+| Bus 01 | 3 bot replies per voice note; n8n workflow 92 -> 102 nodes; activation 400 "too many requests" fixed by retry built into the tool; 253 notes without transcript |
+| Two stages + judge | per machine: script without LLM; `claude --print` only on own red; 0 tokens on green; tests 43 -> 65; file identical on 6 machines; 9 holes from 3 panels |
+| Live slip | 4 machines sent the same red in one minute; one messenger chosen in code |
+| Owner decision | one repair routine per machine |
+| Raw bus 00 (week) | Screenpipe 334, Omi 90, voice chat 72, Plaud 69, voice notes 16, Fireflies 4, Granola 0; 67 + 3 messages queued truncated (hub writer cuts at 3800) |
+| Assistants rail | 9650 messages, 2560 voice notes, 533 tasks; free-text "skip empty" filter broke 3 times on one phrase; removed in round 4 (structural signal required) |
+| Tick drift | rail ran hourly while docs said 30 s: voice 13:07, session 13:46 |
+| Month digest | one model (Mistral) truncated, invented a year, 0 confirmed ids of ~150; caught by id check in code |
+| One rail | buses 14/15/16 on one machine; second builder on another Mac stood down |
+| Mac hot memory | 132 Hermes and 24 second-browser notes missing (exporter ran once); fixed; 24 tests, 15 mutants red |
+
+## 3. Models, rails, network
+
+| Case | Fact |
+|---|---|
+| Build loop v2.2 | agreed by Codex, Antigravity, Grok; all three first blocked "one proven NOT_OK at 75% OK passes"; now a proven NOT_OK always blocks |
+| Mirror | one source + mirror to 8 files, 0 lagging, 28 tests, 3 mutants |
+| Overwrite | second writer erased an accepted edit; merged by hand |
+| Paid panel | 0/6 (HTTP 402); not topped up |
+| Codex catalog | two `ollama launch` overrides in config (catalog snapshot from 08.11, base URL) hid fresh models; 2 keys removed (-4 lines): 13 models (0 fresh) -> 10 models (2 fresh); red-green PASS; checked on 6/6 live nodes |
+| Claude Desktop | macOS network order (Wi-Fi above wired) fixed login; exact cause not proven |
+| Lesson | a non-empty model list does not prove selection works |
+| Own slip | one-off mask leaked one key value into an outside model's context; revocation requested, not confirmed |
+| Orchestrator fallback | Opus -> Sonnet -> Gemini -> subscription LLMs; 7 defects over v1-v4 (e.g. "403" substring matched "Resets in 403h"); final v5 0/6 answered on 76 KB in 180 s |
+| Architect bench | 13 routes x 10 tasks; three-role 8/10 vs single model 8/10; 2728 simulated auctions: overconfident model leads more often (638 vs 61) |
+| CSV regression | repair for a `﻿id` test replaced the standard CSV header writer with a manual join; header `id,"a,b"` split into three fields while breaker 12/12 and grader 3/3 stayed green |
+| Rails state | gemini/agy login expired or quota, muse 429, mistral 402, glm 429, grok timeouts; most gates MAX=⚠️ |
+
+## 4. Memory, hiring, ops
+
+| Case | Fact |
+|---|---|
+| Audit of 2000 chats | 42 741 records -> 2 062 live chats; templates and empty agents polluted search; 572 live voice notes under unknown |
+| Migration | Cursor human 1054 -> 173; agents human 6876 -> 6; codex human 152 -> 714; test 6/6, 4 mutants red |
+| Hub background tasks | 121 failing; 45-46 posts in the X queue, most without images |
+| Recruiter call 2 | next round scheduled |
+| PR count | I gave "133 PRs in 87 projects" from raw search; profile counts 92 in 51; correction emailed |
+| Lines claim | "1.3M in 6 months" said on the call, not corrected; measurement: 1.34M total, 29% tests, +540k in 30 days |
+| Rule | outbound PR count only from the profile |
+| Interview podcasts | 10 packs, 10/10 notebooks ready within ~4 h; panel found 2 stale facts; audio not listened to |
+| Recorder | switch up -36 dB, down -63..-68 dB (~30 dB gap); cause not proven |
+| Hub outages 90 d | first conclusion "came back by itself" was wrong (events 41 and 6008 are written at boot); boundary = OS start event 12 |
+| Cases | 2 in 90 days, last 78 days ago; one with BugcheckCode 0, one 0x124 (WHEA) |
+| Decision | no IP-KVM; BIOS power restore + external ping; review trigger: gap > 30 min or repeat 0x124 |
+| Red probes | hh:mm:ss lost days (25 h -> "01:00:00", now 1500 min); DST probes 29.03 and 25.10 |
+| Panel | 14 rounds; 20 findings accepted, 0 rejected |
+| Plans relay | moved to shared send door; peer limit 40 -> 80 with 41 live; inbox tails 25 -> 0 |
+| Slot slip | letter said 30 min, calendar 15 min; correction sent after 4 h 47 min |
+| Second Plaud account | login on third try; test 4 -> 23 checks; two-account code not ready (two proven high findings) |
+
+## 5. Content and positioning
+
+| Case | Fact |
+|---|---|
+| Humor podcast v2 | rebuilt from two research runs; panel proved episodes were recorded before summary edits; rerecorded; not listened to |
+| Humor ad niche | stop rule: one prepayment within first 5 conversations; letter to 5 founders waits for owner "+" |
+| Brand research | 6 legs, 5 collected; 4 KEEP, 1 RENAME; lab = umbrella signature; 4-week A/B, gate 2026-12-29 |
+| Orchestrator article | RU/EN ready, not published |
+
+## 6. Patterns
+
+P1. A status is written by the side that acted. "Arrived" and "done" require a read on the receiving side.
+
+P2. Fleet memory that records intent goes stale silently. A memory line about a running service must be checked against the live service before it is trusted.
+
+P3. Two writers into one tab without a lock: the last writer wins and the sheet reports the last writer's belief. Write, then read back.
+
+P4. A scheduler records how a turn ended; what the turn did needs its own check. A routine without permissionMode can wait on a prompt and still log success.
+
+P5. A manual run in a different permission mode does not test the scheduled run.
+
+P6. Locks and install checks in prose stay leaky; put them in code.
+
+P7. A queue call returning True means queued. Without a worker liveness watchdog, a dead worker is a silent loss.
+
+P8. Deploy the consumer before the producer: worker first, sender second.
+
+P9. Freshness counts only real messages; Telegram service events are excluded.
+
+P10. A bot acknowledgment line in place of the payload is a delivery failure of the payload.
+
+P11. Escape before chunking, or chunks can exceed the platform limit and drop silently.
+
+P12. A review answers its contract. Without security rules in the contract, 0/36 named a token leak; panel size and effort did not compensate.
+
+P13. A strict single veto costs delivery (3 of 4 clean patches blocked). Relaxing it needs a holdout; an in-sample 100% is insufficient.
+
+P14. Panel rounds converge down the layers. Stop at legacy behaviour of a shared module and name the reason.
+
+P15. A non-empty list is not proof of correct selection; check for overrides.
+
+P16. Outbound numbers come from the public source the reader will check; a raw search is only a draft.
+
+P17. A boot-time log event is not a downtime boundary; measure from OS start.
+
+## 7. Not verified
+
+First real voice note on the hub after the fix; worker liveness watchdog; hub writer into the fleet book; key revocation; holdout >= 20 tasks for 2-veto Cited; ElevenLabs win by human listening; podcast audio (interview pack, humor v2); "1.3M lines" correction on the call; exact Claude Desktop network cause; second Plaud account code; recorder level cause.
+
+## 8. Slips logged
+
+Watchdog disabled by another session and memory left saying "on"; second writer into the fleet book; routines saved without permissionMode; manual Bypass run masking the scheduled failure; sender deployed before worker (17 doubled tags); coordinator asking "turn on?" and counting service events as messages; status line sent instead of text; B02 attribution error caught by proofread; strict getter that would have zeroed 203 scripts' settings; "133 PRs" from raw search; "came back by itself" from boot-time events; CSV header broken by a repair for a test; one key value leaked by a one-off mask; slot length in a letter.
+
+## 9. Owner quotes
+
+- "включи оркестратор, перепроверь всё, что сделали 26.11, подними все LLM и линки"
+- "ElevenLabs главным, OpenAI запасным"
+- "построил, сразу тесты; нельзя строить без тестов; доки прямо в теле кода; минимум четыре мнения, доступно восемь моделей = спроси все восемь"
+- "+ шаг 2"
+- "шина 13 нам не нужна"
+
+## 10. Source note
+
+One canon beat for 02.12 (multi-LLM code gate 420-cell eval); the rest from retros (41 retros; 7 personal and purchase retros not used: two cable purchases, a towbar purchase, document photos, a photo archive and its move, a phone messenger backup). Construction and purchase buses used only for pipeline technique and counts.
+
+Sources: 41 retros, 7 personal and purchase not used, 1 canon beat.
 
 ✍️ Написано: Claude Opus 5.5

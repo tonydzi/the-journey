@@ -7,9 +7,11 @@ The week opens with Day 180 (November 30): a decision from November 23 to rewrit
 ## Days
 
 - [День 180 - 30 ноября: решение без исполнителя не исполняется](2026-11-30.ru.md) · [EN](2026-11-30.en.md) · [🤖 machine](2026-11-30.dev.md)
+- [День 181 - 1 декабря: скилл на полке, который никогда не срабатывает](2026-12-01.ru.md) · [EN](2026-12-01.en.md) · [🤖 machine](2026-12-01.dev.md)
+- [День 182 - 2 декабря: статус пишет отправитель, правду знает получатель](2026-12-02.ru.md) · [EN](2026-12-02.en.md) · [🤖 machine](2026-12-02.dev.md)
 
 ---
 
-*Week 27 is open: 1 of 7 days (November 30) is written.*
+*Week 27 is open: 3 of 7 days (November 30 - December 2) are written.*
 
-Source note: Day 180 is written from retros only (41 files; part of the personal and third-party retros not used), no canon beats.
+Source note: Day 180 is written from retros only (41 files; part of the personal and third-party retros not used), no canon beats. Days 181 and 182 are written from retros plus one canon beat each (21 and 41 retros; personal, family and purchase retros not used).
