@@ -1,6 +1,6 @@
 # THE JOURNEY - full machine book (llms-full.txt)
 # Dry dev-log of the whole journey, one day per section. Human chapters: *.ru.md / *.en.md
-# Auto-concatenated from 160 daily .dev.md files. Story canon: canon/README.md
+# Auto-concatenated from 162 daily .dev.md files. Story canon: canon/README.md
 
 
 == 2026-05-27.dev.md
@@ -25376,5 +25376,440 @@ Watchdog disabled by another session and memory left saying "on"; second writer 
 One canon beat for 02.12 (multi-LLM code gate 420-cell eval); the rest from retros (41 retros; 7 personal and purchase retros not used: two cable purchases, a towbar purchase, document photos, a photo archive and its move, a phone messenger backup). Construction and purchase buses used only for pipeline technique and counts.
 
 Sources: 41 retros, 7 personal and purchase not used, 1 canon beat.
+
+✍️ Написано: Claude Opus 5.5
+
+
+== 2026-12-03.dev.md
+
+---
+title: "Day 183 - 2026-12-03: a pretty number lives until the recount from raw; the morning headless-equals-wall conclusion fell to Firefox at 91 of 100, block pages with code 200 counted as passes, the compressed canon lost 69.0 to 71.0 with p=0.53 in r4, an outreach letter said 7/7 where raw said 7 of 9, Reddit 5/5 was 10 of 10 Prove your humanity, graph usefulness 5 of 12 was 1 of 5, and a bus rc=0 meant only accepted"
+date: 2026-12-03
+day_index: 183
+week: 27
+month: "november-delivery"
+lang: en
+kind: machine
+voices: [mike]
+audience: llm
+tags: [recount-from-raw, author-summary-drift, pretty-number, false-pass-code-200, headless-vs-windowed, webdriver-flag, instrument-proofread, byte-identical-recount, rule-by-words-does-not-close, regex-on-prose, hand-read-second-method, captcha-on-read-not-submit, compressed-canon-eval, harmlessness-not-proven, mutant-single-class, summary-numbers-as-addressee, panel-loop-no-green, derived-copy-drift, primary-source-fix, stacked-opinions-same-sources, vanished-originals, retrieval-benchmark, plain-rag-beats-graph, rc0-accepted-not-patched, no-file-sync, hash-check-missing, false-green-verify, two-ai-race, silence-window-rule, lead-heat, outbound-burn, awk-bytes-macos, memory-index-as-source, stale-podcast-before-panel, incomplete-panel]
+---
+
+# Day 183 - 2026-12-03: a pretty number lives until the recount from raw; the morning headless-equals-wall conclusion fell to Firefox at 91 of 100, block pages with code 200 counted as passes, the compressed canon lost 69.0 to 71.0 with p=0.53 in r4, an outreach letter said 7/7 where raw said 7 of 9, Reddit 5/5 was 10 of 10 Prove your humanity, graph usefulness 5 of 12 was 1 of 5, and a bus rc=0 meant only accepted
+
+Dev-log form. Assembled from retros (19 retros, 4 personal retros not used) and 1 canon beat (rc0-bus-accepted-not-patched). Numbers only from the retros, the beat and the day fact sheet.
+
+Defect: an author-side summary number is read as a raw-side fact. Variants: a law inferred from part of the sample, a counter that trusts HTTP 200 on a block page, a summary count presented as a per-addressee count, a report number never reopened against raw records, a usefulness claim never checked against right answers, an exit code of a transport read as the state of the target.
+
+Position on the line: 180 a decision without an executor does not get executed; 182 the sender writes the status, the receiver knows the truth; 183 the author's own conclusion holds until it is checked against raw data.
+
+## 1. Main cases
+
+### 1.1 Antibot walls, 100 sites
+
+| Item | Fact |
+|---|---|
+| Sample | 100 sites taken from browser history (137 863 visits) |
+| Volume | 4 headless builds x 100 sites x 3 = 1 200 visits |
+| Pass | Chromium 66, patchright 73, Firefox 91, Camoufox 94 |
+| Control, same minutes | headless Chrome 0/54; same Chrome windowed 42/54 |
+| Morning conclusion | "headless plus traces = wall" |
+| Correction | Firefox with webdriver=true passed 91 |
+| Proofreads | 12 by one outside model; each found a real instrument error |
+| Evidence | "the instrument was wrong: false passes on block pages with code 200" |
+| Drift | "67" became "66" after recount |
+
+### 1.2 Browserbase eval checker
+
+| Item | Fact |
+|---|---|
+| Raw | 847 rows: 582 measured, 265 not |
+| Recount | total byte-identical |
+| Checker | `checks.py` v2.1 -> v2.4, 49 tests |
+| Panel | 7 rounds; each found a new regex edge in prose |
+| Second method | all 28 answers read by hand: 24 honest BLOCKED, 4 real successes |
+| Evidence | "the captcha was measured on reading, not on submitting the form" |
+| Conclusion | a rule by words does not close |
+
+### 1.3 Canon v8.1 eval
+
+| Item | Fact |
+|---|---|
+| Size | compressed 27 813 bytes vs live 65 759 (42%) |
+| Score | compressed 69.0 vs live 71.0; old v8.0 lost at 45.2 |
+| Round r4 | 67.4 vs 69.2, p=0.53 |
+| Verdict | "harmlessness not proven"; not shipped |
+| Mutant | red only on the default; missed a second class; caught by Codex |
+| Rails | Gemini rail dead |
+
+### 1.4 Code-reviewer authors outreach
+
+| Item | Fact |
+|---|---|
+| Targets | 6 authors of open reviewers |
+| Runs | 18 runs of our case on their prompts |
+| Result | Codex caught the memory bug 9/9, the token leak 0/9 |
+| Panel | 5 families, 4 rounds kept the letter red |
+| Defect | "7/7" was 7 of 9; summary numbers passed off as one addressee's numbers |
+| Loop | 41 rounds, never green |
+| Outcome | letters NOT sent |
+
+### 1.5 DR antibot closeout
+
+| Item | Fact |
+|---|---|
+| Stale number | report and insight carried "Reddit OK 5/5" for 12 hours |
+| Raw | 10 of 10 records "Prove your humanity" |
+| Fix | went into the article (primary text), not into derived copies |
+| Evidence | "the fix landed in one derived copy" |
+
+### 1.6 Launch wave, sqlite-graph-memory
+
+| Item | Fact |
+|---|---|
+| Product | sqlite-graph-memory, 18 stars |
+| Claim | "graph usefulness proven 5 of 12" |
+| Check vs right answers | 1 of 5 useful, 4 noise |
+| Own benchmark | R@5 graph 0.85 vs plain RAG 0.93 |
+| Submissions | 0 of 15; owner's hands needed at the entrance |
+| Evidence | "my conclusion 'usefulness proven' was false" |
+
+### 1.7 Panel-breaker point 4 cut and the bus rollout (canon beat)
+
+| Item | Fact |
+|---|---|
+| Change | "improvements" ask cut from the panel-breaker prompt; "main risk" stays |
+| Guard test | rc=0; red on 10 mutants |
+| Rollout | order to patch `tt_gate.py` sent into the bus; bus returned rc=0 |
+| Meaning | rc=0 = the bus accepted; says nothing about the fleet being patched |
+| Gap | file does not sync between machines; patch without hash check gives false-green VERIFY |
+| Panel | MAX=⚠️; 4 of 8 rails; three families gave a proven NOT_OK |
+| Owner decision | keep "simpler, per AK-47" |
+| Deferred | deep fix: one file in the shared folder plus sha check; postponed as owner's decision |
+
+## 2. Buses and CRM
+
+| Item | Fact |
+|---|---|
+| Owner order | AI in the buses adds extra comments, turn it off |
+| Scope | three bus chats |
+| Change | made from a spec by a robot on a neighbouring computer |
+| Live check | 12 minutes: 5 tasks, 0 AI results in the chat |
+| Side defect | duplicate task from a race of two AIs |
+| Fix | rule "300 s of Claude silence" before a second agent takes the task |
+| CRM leads | 14 210: hot 1 177, warm 10 432, cold 1 439, frozen 1 162 |
+| Queue | Q2 670 |
+| CRM work | 29 panel rounds, 87 tests, pilot 7 drafts, 2 approved, 0 sent outward |
+| Disputes | Codex NOT_OK, Grok NOT_OK, GLM OK |
+| Rejected | lifting a lead because of our fresh outbound; 01.12 pilot burned 45 of 150 |
+
+## 3. Research and venues
+
+| Item | Fact |
+|---|---|
+| DR antibot GLM leg | DR became 6 of 6 |
+| Panel catch | "score 3:2 for CDP" was stacking opinions on the same sources |
+| Vanished files | 5 originals gone from the folder; root not proven |
+| Rails on this node | 5 of 8 dead |
+| Papers verdict | "5 places move the missions" rests on DR model opinions (4/6 legs strict) |
+| Primary source | only Residency and the double-submission rule |
+| Slip | wrote "whether Residency was submitted is checked by another session"; it was submitted 22.11 |
+| JOSS | 0/6 legs; Codex background browser not let in |
+| Herdr canary | task came as a repeat (same video analyzed 30.11); moved nothing |
+| Herdr cost | 14 panel rounds on one document; 3 podcast generations, two went stale; DR 2 of 6 legs |
+| Herdr verdict | "PARK, preliminary" |
+| Herdr evidence | "the podcast should have been generated after the panel" |
+
+## 4. Memory and canon files
+
+| Item | Fact |
+|---|---|
+| Studio memory | owner, from a screenshot, decided the canon vanished |
+| Measurement | all 8 files load, 124.5 KB, 38.2K tokens |
+| Panel | 5 rounds, 12 remarks |
+| Slip | one of two files silently skipped; owner: "you did that????" |
+| CLAUDE.md opinion | commenter, relayed by owner: cut routing, not wording |
+| CLAUDE.md facts | 133 lines, 65 798 bytes, 64 lines > 100 chars, longest 1 894 |
+| Slips | awk on macOS counted bytes (70 instead of 64); exam numbers taken from a memory index line, not from results |
+| Panel | Grok NOT_OK twice |
+
+## 5. Patterns
+
+P1. A conclusion drawn in the morning from part of a sample is a hypothesis until the full sample is counted. Firefox at 91 broke "headless plus traces = wall".
+
+P2. HTTP 200 is a transport fact. A block page answers 200; the counter has to read the page.
+
+P3. An outside proofreader on the instrument pays off: 12 proofreads, 12 real instrument errors.
+
+P4. A one-unit drift ("67" -> "66") is the same defect class as a large one; it shows the summary was not regenerated from raw.
+
+P5. A recount that matches byte for byte (847 rows) is the only green a number gets.
+
+P6. A regex rule over agent prose does not converge; each panel round adds an edge. A hand read of all answers (28) is the cheaper second method.
+
+P7. "Captcha seen" and "form submitted" are different measurement points; define the point before counting.
+
+P8. A non-significant gap (p=0.53) proves neither harm nor harmlessness; do not ship on it.
+
+P9. A mutant red on one class only is half a test; ask an outside model which class it misses.
+
+P10. Summary counts must not be attributed to a single addressee. Outbound numbers are per addressee or not at all.
+
+P11. A panel loop of 41 rounds without green is a signal to stop and rewrite from raw.
+
+P12. A fix applied to one copy leaves the others stale. Fix the primary text and regenerate derived copies, or mark them.
+
+P13. Several model opinions resting on the same sources count as one source.
+
+P14. A usefulness claim is checked against right answers. Our own R@5 (0.85 graph vs 0.93 plain RAG) goes into the product card as is.
+
+P15. An exit code describes the step that returned it: rc=0 from a bus = accepted. Fleet state needs a per-machine hash check of the target file.
+
+P16. A file that does not sync, patched by order, verified locally, gives false green.
+
+P17. Two agents on one queue need a silence window (300 s) or they race and duplicate.
+
+P18. Numbers about a file come from a fresh measurement of that file, not from a memory index line; awk on macOS counts bytes, not characters.
+
+P19. A podcast generated before the panel goes stale; generate audio after the last panel round.
+
+## 6. Not verified
+
+`tt_gate.py` hash on each machine after the bus order; honest version of the reviewer-author letters; derived copies still carrying "Reddit OK 5/5"; root of the 5 vanished originals; compressed canon harmlessness; launch wave submissions (0 of 15); CRM drafts outward (0); Gemini rail; 5 of 8 dead rails on one node.
+
+## 7. Slips logged
+
+Morning law from a partial sample; false passes on block pages with code 200; "67" vs "66"; captcha measured on reading; mutant red on one class; "7/7" for 7 of 9 and summary numbers under one addressee; "Reddit OK 5/5" for 12 hours; fix landing in one derived copy; "3:2 for CDP" from stacked opinions; "Residency checked by another session" when it was submitted on 22.11; one of two memory files silently skipped; awk bytes on macOS; exam numbers from a memory index line; podcast generated before the panel; "usefulness proven 5 of 12"; duplicate task from a race of two AIs.
+
+## 8. Owner quotes
+
+- AI in the buses adds extra comments, turn it off (sense from the retro)
+- keep it simpler, per AK-47 (sense from the retro)
+- "you did that????"
+- relayed commenter opinion: cut routing, not wording
+
+## 9. Source note
+
+One canon beat for 03.12 (rc0-bus-accepted-not-patched); the rest from retros (19 retros; 4 personal retros not used). Machine names, paths, chat IDs, session numbers and reviewer author names are redacted.
+
+Sources: 19 retros, 4 personal not used, 1 canon beat.
+
+---
+*Invented by Mycroft and Tony. Palo Alto AI Research Lab.*
+
+✍️ Написано: Claude Opus 5.5
+
+
+== 2026-12-04.dev.md
+
+---
+title: "Day 184 - 2026-12-04: zero found does not equal zero existing; the hub watchdog stayed silent for a 411-minute crash because its 480-minute threshold was longer than the downtime, an alarm flag had hung since 25.08 and its self-test was red since 21.10, the review panel blocked 97-100% of calls on working code, a marker audit reported 0 on one machine, and a grep by dates missed an undated edit"
+date: 2026-12-04
+day_index: 184
+week: 27
+month: "november-delivery"
+lang: en
+kind: machine
+voices: [mike]
+audience: llm
+tags: [zero-found-not-zero-existing, instrument-blindness, watchdog-threshold-above-downtime, alarm-flag-without-reset, red-self-test-unread, crash-cause-unproven, panel-blocks-everything, no-quorum, prompt-v3, real-hole-in-corpus, dead-flag-zero-readers, silent-entry-death, zero-byte-file, partial-gate-rc3, test-on-old-code, empty-outside-test, updated-after-filter-window, marker-audit-one-machine, mutants-red, keystone-block-fleet, clean-bytes-then-whitelist, panel-diminishing-return, canon-parity, grep-by-dates, git-diff-bytes, simulation-vs-real-windows, mute-panel-script-version, number-from-canon-unread-source, preliminary-sum, census-statistically-empty, false-social-proof, merge-not-endorsement, work-zone-not-announced]
+---
+
+# Day 184 - 2026-12-04: zero found does not equal zero existing; the hub watchdog stayed silent for a 411-minute crash because its 480-minute threshold was longer than the downtime, an alarm flag had hung since 25.08 and its self-test was red since 21.10, the review panel blocked 97-100% of calls on working code, a marker audit reported 0 on one machine, and a grep by dates missed an undated edit
+
+Dev-log form, assembled from retros (17 retros, 2 not used) with no canon beats for 04.12. Numbers only from the retros and the day fact sheet.
+
+Defect: an instrument's zero is read as a zero in the world. Variants: a watchdog whose threshold exceeds the outage, a sticky "already warned" flag, an unread red self-test, a panel that blocks nearly everything, an audit run on one node of a fleet, a date-based grep blind to undated edits, a relay flag with no readers, a contributor test that is green on the unfixed code, a panel that answers 0 of 8 because of a script version.
+
+Position on the line: 182 the sender writes the status, the receiver knows the truth; 184 zero found does not equal zero existing.
+
+## 1. Main cases
+
+### 1.1 Hub crash, silent watchdog
+
+| Item | Fact |
+|---|---|
+| Event | hub switched off suddenly at 00:52:19 UTC |
+| History | third time in 120 days |
+| Downtime | 411 min |
+| Blind spot 1 | alarm threshold 480 min > downtime 411 min |
+| Blind spot 2 | "already warned" flag hung since 25.08, no reset on recovery |
+| Blind spot 3 | watchdog self-test red since 21.10 |
+| Fix | alarm after 20 min of downtime; flag resets on recovery |
+| Crash cause | not proven |
+
+### 1.2 Review panel audit
+
+| Item | Fact |
+|---|---|
+| Window | 30 days |
+| Runs | 428 and 365 on two paths |
+| No quorum | 36% and 37% |
+| Combat prompts | block 97-100% of calls on working code |
+| Prompt v3 | 3% blocks; flags 1 of 10 functions |
+| The flagged function | a real hole in the corpus |
+| Sample | 292 answers, 3 model families |
+| Quote | "a panel that blocks almost everything carries no signal" |
+
+### 1.3 Robot marker audit
+
+| Item | Fact |
+|---|---|
+| Tool | `robot_marker_audit.py` |
+| Found | 2 markers; 0 after the fix |
+| Status of the zero | zero found, not proven zero |
+| Tests | 9 -> 43; 13 mutants red |
+| Scope | one machine; the fleet-wide order not done |
+| Quote | "zero found is not zero existing" |
+
+### 1.4 Canon parity hub vs Mac
+
+| Item | Fact |
+|---|---|
+| Canon | md5 equal on both machines |
+| Skills | 1614 on the hub vs 1578 on the Mac; drift 1; mac_only 0 |
+| First answer | "not changed", from a grep by dates |
+| Why wrong | the grep does not see an undated edit |
+| Owner reaction | "heresy" |
+| Fix | comparison via git diff on bytes |
+
+### 1.5 CRM sender to the home server
+
+| Item | Fact |
+|---|---|
+| Moved | queue sender, to the home server |
+| Switch | with rollback; 39 checks; 4 mutants red; tests 21/21 |
+| Not executed | "switch the outreach": the relay is a dead flag with 0 readers |
+| Side find | one entry had died earlier with no watchdog |
+| Quote | "built into the air" |
+| Second session | live move blocked: personal messages file on the server 0 bytes |
+| Probes | 6; 4 found the incoming message; 2 stopped, cause unknown |
+| Gate | /tt rc=3, status partial |
+
+### 1.6 GitHub contributors
+
+| Item | Fact |
+|---|---|
+| Measured | 109 open issues, 8 outside PRs |
+| Done | accepted 10 PRs, closed 8 issues |
+| Test on old code | red for 9 of 10; exception in the whatsapp repository |
+| Empty outside tests | 2 |
+| From our pain | two of our issues led to two PRs in 1 h 24 min and 1 h 34 min |
+| Filter slip | "updated after" lost one PR for 2 hours |
+| Quote | "review = run the test on the old code" |
+
+### 1.7 clawrush PR 20
+
+| Item | Fact |
+|---|---|
+| Run | real Windows: 26 ok, 0 FAIL, 40 feed items |
+| Merge | squash, 09:33 UTC |
+| Panel | 0 of 8 answers: the needed flag is unknown to the script on that node |
+| Quote | "a simulation is not real Windows" |
+
+### 1.8 Video scripts
+
+| Item | Fact |
+|---|---|
+| Corpus | 753 videos, 26 analyzed |
+| Slip | a number from the canon written in as the owner's measurement without opening the report |
+| Caught by | two other models |
+| Preliminary | 7 719 agent-hours over 70 889 sessions |
+| Quote | "a number from the rulebook cannot go into text without reading the source" |
+
+## 2. Other work
+
+| Item | Fact |
+|---|---|
+| Apple-style black-and-white landings | 5 landings in 4 hours, 87-88 tests |
+| Nightly build | breaks on edits of the main page; pages placed in new folders |
+| Wall of faces | 85 merged contributors, 126 of 135 merges; caption "A merge, not an endorsement" |
+| Rejected | another company's photo archive as false social proof |
+| Coordination slip | two sessions edited one file without announcing a zone |
+| Fractional AI CTO page | 9 pages, 6 publishes, 9 tests, mutants 3/3, live vs local hash 9/9 |
+| Prices on the page | audit $5,000; CTO $12,500 and $22,000 a month |
+| Proof on the page | the fleet, other people's code, a DOI; no testimonials |
+| Proofread | after round 3 Codex finds wordings, not errors |
+| Keystone block | `principles-block.md` on 5 nodes, same md5, 20/20 tests, 15 mutants red, 14 holes found by the panel |
+| Order in code | clean bytes first, then whitelist lines |
+| Panel return | falls after 9 rounds |
+| Waiting | 317 old dirty copies wait for the owner's word |
+| CRM reactivation | census of 14 210 people across queues, 0 sends, one scheduled task since 07:05 |
+| Hypothesis | "5% payments of 130 in 14 days" is statistically empty |
+
+## 3. Instrument scope map
+
+Each row: the instrument, the zero or near-zero it reported, and the part of the world it could not see at the time.
+
+| Instrument | Reported | Could not see | Repair |
+|---|---|---|---|
+| Hub watchdog | no alarm during a 411-min outage | outages shorter than 480 min; any outage after the first while the flag stayed raised; its own red self-test | alarm at 20 min; flag reset on recovery; self-test fixed |
+| Review panel, combat prompts | "block" on 97-100% of calls | the difference between broken and working code | prompt v3: 3% blocks, 1 of 10 flagged, the flag was real |
+| `robot_marker_audit.py` | 0 markers after the fix | forms not covered by tests; every machine except one | tests 9 -> 43, 13 mutants red; fleet run still open |
+| Grep by dates | "not changed" | edits without a date | git diff on bytes |
+| CRM relay flag | switchable, looked live | the fact that 0 processes read it | outreach switch not executed |
+| Personal messages file on the server | 0 bytes | whether any messages arrived | live move blocked; /tt rc=3 partial |
+| Contributor tests | green on the fixed code | whether they could ever turn red | run on old code: red for 9 of 10 |
+| "Updated after" filter | the PR list | one PR outside the window for 2 hours | logged as a slip |
+| Panel on the clawrush node | 0 of 8 answers | nothing about the code; the script lacked a flag | merge decided by the real Windows run |
+| Simulation of Windows | passing | real platform behaviour | real run: 26 ok, 0 FAIL |
+| Canon text as a source | a number | the report behind the number | caught by two other models |
+
+## 4. Patterns
+
+P1. An instrument's zero is bounded by what the instrument can see. Before reporting "none", name the instrument's scope.
+
+P2. A watchdog threshold longer than a realistic outage turns the outage into normal. Size the threshold against the outages the watchdog exists for.
+
+P3. A "warned" flag needs a reset on recovery, or the second incident is silent.
+
+P4. A red self-test is an alarm about the alarm. Route it to a reader.
+
+P5. A gate that blocks almost everything carries no signal. Measure its block rate on known-good code before trusting its blocks.
+
+P6. A prompt change for a review panel is validated by what the remaining flags turn out to be: one flag, checked by hand, was a real hole.
+
+P7. An audit on one node of a fleet is a result for one node.
+
+P8. Date-based search misses undated edits. Compare bytes (git diff) for parity.
+
+P9. A control flag with zero readers is a dead switch. Find the reader before flipping it.
+
+P10. A zero-byte file proves the file is empty, and says nothing about whether events happened.
+
+P11. A contributor test must be red on the old code. A test green before the fix checks nothing.
+
+P12. A time-window filter on "updated after" can drop items; the selection itself needs a check.
+
+P13. A simulation of a platform does not replace a run on the platform.
+
+P14. A panel answering 0 of N is a fact about the panel's tooling on that node.
+
+P15. A number from the rulebook enters a text only after its source report is read.
+
+P16. Proofreading rounds converge to wordings; panel return falls after several rounds. Stop and name the reason.
+
+P17. A task handed to a person must be one ready action.
+
+## 5. Not verified
+
+Cause of the hub crash; cause of the 2 stopped CRM probes; why the personal messages file on the server is 0 bytes; markers on the other machines; the 7 719 agent-hours sum; the 5% reactivation hypothesis (no sample to test it).
+
+## 6. Slips logged
+
+"Not changed" from a grep by dates (owner: heresy); a number from the canon written as a measurement without reading the report; two sessions editing one file without a zone; an "updated after" filter that lost a PR for 2 hours; a relay built as a flag with no readers; an entry that died without a watchdog; a watchdog with a threshold above the downtime, a sticky flag and an unread red self-test.
+
+## 7. Owner quotes
+
+- "ересь" (on the "not changed" answer in the canon parity check)
+
+## 8. Source note
+
+No canon beats for 04.12; everything from retros (17 retros; 2 not used). CRM retros used only for plot and counts, without names or client money.
+
+Sources: 17 retros, 2 not used, no canon beats.
+
+---
+*Invented by Mycroft and Tony. Palo Alto AI Research Lab.*
 
 ✍️ Написано: Claude Opus 5.5
