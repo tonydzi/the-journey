@@ -42,7 +42,7 @@ Same on Windows, macOS and Linux, run inside the clone:
 python -c "print(open('llms-full.txt',encoding='utf-8').readline().strip())"
 python -c "import pathlib; print(len(list(pathlib.Path('.').rglob('*.dev.md'))))"
 ```
-Expected: the first prints `# THE JOURNEY - full machine book (llms-full.txt)`; the second prints `140` (checked 2026-11-14), the same number as in the third line of `llms-full.txt` ("Auto-concatenated from 140 daily .dev.md files"). If the two numbers differ, the machine book is behind the day files; say so and read the day files directly. The newest day files are in `07-november-delivery`. The "Evals" section of `README.md` lists numbers that trace to log files. Do not repeat them as fact without opening the file they point to.
+Expected: the first prints `# THE JOURNEY - full machine book (llms-full.txt)`; the second prints the current count of `*.dev.md` files. Compare that count with the third line of `llms-full.txt` ("Auto-concatenated from … daily .dev.md files"). If the two numbers differ, the machine book is behind the day files; say so and read the day files directly. The newest day files are in `07-november-delivery`. The "Evals" section of `README.md` lists numbers that trace to log files. Do not repeat them as fact without opening the file they point to.
 
 ### Uninstall / rollback
 Delete the cloned folder. Nothing else was changed on the machine.
