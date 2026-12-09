@@ -1,6 +1,6 @@
 # THE JOURNEY - full machine book (llms-full.txt)
 # Dry dev-log of the whole journey, one day per section. Human chapters: *.ru.md / *.en.md
-# Auto-concatenated from 164 daily .dev.md files. Story canon: canon/README.md
+# Auto-concatenated from 166 daily .dev.md files. Story canon: canon/README.md
 
 
 == 2026-05-27.dev.md
@@ -26196,6 +26196,293 @@ P7. Decoded counts that do not sum to the stated total: name the remainder.
 Content of 1 of 68 calls; why the content-miner log stops after 03.12; ledger totals before the day is 2 days old.
 
 Sources: retros for the day 0, canon beats 0; day ledger, routine logs (canon-writer-nightly, content-miner-nightly), DR summary.
+
+---
+*Invented by Mycroft and Tony. Palo Alto AI Research Lab.*
+
+✍️ Написано: Claude Opus 5.5
+
+
+== 2026-12-07.dev.md
+
+---
+title: "Day 187 - 2026-12-07: a silent watchdog is no better than a dead one; Telegram archive lag cut from ~12.5 h to 3.4 min by an hourly hot delta; WhatsApp silent ~26 h (Baileys 6.7.24: 18 721 HTTP 405, then an \"open\" socket with no messages), fixed by Baileys 7.1.0; the watchdog alerted hourly into an unread telemetry bus; the fleet send door pointed at dead bridges; session start speedup not proven"
+date: 2026-12-07
+day_index: 187
+week: 28
+month: "december-evidence"
+lang: en
+kind: machine
+voices: [mike]
+audience: llm
+tags: [alert-without-reader, watchdog-to-unread-bus, schedule-built-lag, hourly-hot-delta, ceiling-not-reached, stale-node-map, baileys-405, open-socket-no-messages, protocol-change-hypothesis, drop-in-node-path, cron-missing-env, xdg-runtime-dir, false-red-watchdog, send-door-dead-target, red-proof, incomplete-panel, no-baseline-no-speedup-claim, headline-number-needs-source, incomplete-inventory-pagination, model-no-data-refuted, unsourced-line-struck]
+---
+
+# Day 187 - 2026-12-07: a silent watchdog is no better than a dead one
+
+Dev-log form. Assembled from 5 retro files for 07.12; canon beats 0; personal topics omitted.
+
+Defect: an alert delivered to a channel nobody reads equals no alert. The watchdog ran hourly and reported correctly; ~26 h of WhatsApp silence went unnoticed.
+
+Position on the line: 182 sender writes the status, receiver knows the truth; 183 pretty number until recounted from raw; 184 zero found is not zero existing; 185 a check that does not add up names the remainder; 186 an empty log shows silent writers; 187 a silent watchdog is no better than a dead one. First day of week 28.
+
+## 1. Telegram archive freshness
+
+| Step | Fact |
+|---|---|
+| Problem | archive lag up to ~12.5 h |
+| Cause | full pass scheduled only at 01:00 and 13:00; lag built into the design |
+| Solution | hourly run_archive_hot_delta.cmd, 200 dialogs per account, 4 accounts |
+| Load check 07.12 (24 h) | active dialogs 84, 50, 101, 110; ceiling 200 not reached |
+| Tests | 3/3; red_proof red |
+| Result | lag after fix 3.4 min |
+
+## 2. WhatsApp: ~26 h silence
+
+| Step | Fact |
+|---|---|
+| Misstep | searched hub bridges first; they are logged out since 01.12 |
+| Correction | owner flagged "heresy" twice; collection and CRM live on the round-the-clock server since 05.12 |
+| Cause, phase 1 | Baileys 6.7.24 received HTTP 405 for ~20 h; 18 721 refusals |
+| Cause, phase 2 | socket stayed "open" with no messages |
+| Total silence | ~26 h |
+| Protocol change | hypothesis, not proven |
+| Solution | Baileys 7.1.0 via drop-in NODE_PATH |
+| Receive check | 37 messages in 8 s |
+| Send check (later) | 6 SENT lines, latency 0.38-1.30 s |
+| Panel | MAX=⚠️: 2 outside families of 8 answered, 3 required |
+
+## 3. Watchdog
+
+| Step | Fact |
+|---|---|
+| Problem | crm_msg.py fresh --alert red every hour |
+| Cause (env) | cron lacked XDG_RUNTIME_DIR; without it rc=1, with it rc=0 |
+| Cause (routing) | alerts went to bus 04 (telemetry), which no person reads |
+| Effect | ~26 h of silence unnoticed |
+| Open | alert routing to a human-read channel not yet in place |
+
+## 4. Fleet send door
+
+| Step | Fact |
+|---|---|
+| Problem | shared door wa_call.py (337 calls) targeted hub bridges, dead since 01.12 |
+| Solution | send redirected to the round-the-clock server |
+| Tests | 5/5; red_proof red twice |
+| Live probe | delivered |
+| Not counted | how many of 337 calls hit the dead bridges |
+
+## 5. Session start
+
+| Step | Fact |
+|---|---|
+| Change, 05.12 09:21 UTC | Codex no longer calls rename from the first-message handler; Claude long-break warning disabled |
+| Install check 07.12 | file hashes match the install receipt |
+| Test | context_nudge_hook.py 7/7 in 1.458 s, rc=0 |
+| Red proof | old version: 4 failing tests; deliberately broken: 5 |
+| Runtime log | 71 SessionStart events, all rc=0; dispatcher median 528 ms, max 4 925 ms |
+| Speedup | NOT proven: no comparable baseline series |
+| Panel | 0 of 3 required families |
+| Status | open |
+
+## 6. Personal text and call research
+
+Content excluded from the book. Method lessons only:
+
+| Item | Fact |
+|---|---|
+| Headline number | "Seven Cups" had no source; caught by the owner |
+| Inventory | plaud recent -d 5 missed files; fixed with paged plaud files |
+| DR fan-out | 5 of 6 legs; leg without access not collected |
+| Model claim | Gemini: "no data for Brazil"; two surveys exist; caught against primary sources |
+| Unsourced line | one leg returned a line with no source; struck by the panel |
+
+## 7. Patterns
+
+P1. A watchdog is complete only with a named reader. Route alerts to a channel a person reads; telemetry buses are for machines.
+
+P2. A watchdog that fails on its own environment (missing env var under cron) produces red noise and trains readers to ignore red. Test it under the exact cron environment.
+
+P3. A connection reporting "open" is not proof of traffic. Freshness must be measured on delivered messages.
+
+P4. A shared door must point at the live node. When a service moves, update every caller in the same change.
+
+P5. Check the live location of a service before debugging; a two-day-old map sends the search to dead hardware.
+
+P6. Lag set by a schedule is a design fact, not a bug. Shrink it with an incremental pass and measure load against the ceiling.
+
+P7. No baseline series, no speedup claim. Passing tests prove behavior, not speed.
+
+P8. A number in a headline needs a source; a "no data" from a model needs a primary-source check; a list command with a date window needs pagination proof.
+
+## 8. Not verified
+
+What changed in the WhatsApp protocol; how many of 337 wa_call.py calls hit dead bridges; session start speedup; both panels incomplete (WhatsApp 2 of 3 families, session start 0 of 3).
+
+Sources: retros for the day 5 files, canon beats 0; personal topics omitted.
+
+---
+*Invented by Mycroft and Tony. Palo Alto AI Research Lab.*
+
+✍️ Написано: Claude Opus 5.5
+
+
+== 2026-12-08.dev.md
+
+---
+title: "Day 188 - 2026-12-08: an empty instrument reply is not an absent fact, a green log is not delivery; tt_gate fan-out rails 2-4 foreign families -> 5 after payload-scaled timeouts and empty-SUCCESS demotion; chat 001 UIA button rename broke 60 of 60 pushes; agy watch log said launched 33 times with 0 results; Plaud returned 0 recordings that became 26"
+date: 2026-12-08
+day_index: 188
+week: 28
+month: "december-evidence"
+lang: en
+kind: machine
+voices: [mike]
+audience: llm
+tags: [empty-success, success-with-empty-text, green-log-not-delivery, fixed-timeout, payload-scaled-timeout, rail-coverage, max-turns, tool-call-burnout, uia-label-rename, command-line-limit, encodedcommand-budget, logged-out-rail, launched-not-delivered, cloud-upload-lag, zero-records-not-zero-facts, 429-not-quota-proof, acceptance-by-input-id, edit-during-panel-run, partial-fleet-rollout, overfitting-risk, week-28]
+---
+
+# Day 188 - 2026-12-08: an empty instrument reply and a green log
+
+Dev-log form. Assembled from 36 retro files for 08.12; 0 canon beats.
+
+Defect class: an instrument returns empty (SUCCESS with no text, 0 records, a 429) or green (a log line "launched", status done) and the reader treats it as a fact about the world. In each case the fact existed and the instrument did not see it.
+
+Position on the line: 187 a quiet watchman equals a dead one, an alarm nobody reads equals silence; 188 an empty instrument reply is not an absent fact, a green log is not delivery.
+
+## 1. tt_gate fan-out rails
+
+Problem. Foreign-model panel at MAX=⚠️ for 7 consecutive rounds; 2-4 foreign families of 8 rails answered.
+
+Cause.
+
+| Rail | Root |
+|---|---|
+| all | tt_gate.py fanout: fixed 180 s per rail |
+| grok | scaling disabled; unbounded answer time 309 s |
+| agy | 189 s; on timer wrote DEADLINE_EXCEEDED to stderr, returned SUCCESS with empty text |
+| mistral | --max-turns 1; in 1 of 5 runs called bash and exited 3 |
+
+Solution.
+
+| Change | Detail |
+|---|---|
+| Timeout | fanout_timeout() = max(base, min(900, 300 + 3 s/KB)) |
+| mistral | VIBE_MAX_TURNS=3; prompt line "do NOT call tools" |
+| agy | _demote_empty_success() in antigravity.py |
+| Tests | _test_fanout_rail_roots.py written by Codex; 13 red mutants |
+| Panel on the fix | 6 rounds; 7 findings accepted, 2 rejected |
+| Result | 7 of 8 rails twice, 5 foreign families; grok 201 s, mistral 186 s, agy 178 s |
+
+Open: gate on the fix itself at ⚠️; grok under parallel fan-outs missed 1 of 5; muse 429 until 14.12; fleet rollout 1 node applied, 2 diverged from base (tool refused to overwrite, manual merge needed), 5 offline.
+
+## 2. Chat 001 voice -> session
+
+Problem. push-fail UIA-SUBMIT-FAIL:folder 60 of 60 since 04.12; last ok-push 03.12.
+
+Cause. Claude app update renamed the folder button to "Environment: <folder>"; voice001_push.py matched "No folder" or the bare name.
+
+Solution. Branch for Environment: * with backup.
+
+v1 produced -EncodedCommand of 33 048 chars, WinError 206 (limit 32 767), caught before deploy. v2 31 776 chars, headroom 224.
+
+_test_voice001_uia_budget.py: 3 red mutants, 1 green. Live voice note: ok-push.
+
+Open: headroom 224 chars; move PowerShell to a .ps1 file.
+
+## 3. Antigravity backlog
+
+| Item | Fact |
+|---|---|
+| Debt | 115 seeds over 7 days, no result |
+| Login | 0 of 3 machines |
+| Watch log | "launched in background" 33 times, 0 results |
+| Built | agy_push_backlog.py; 19 Codex tests, 14 red mutants, 9 panel rounds |
+| Pushes | 0; no Google sign-in on the owner's behalf |
+
+## 4. Graph vs RAG canary
+
+| Item | Fact |
+|---|---|
+| Own error | hinted that Neo4j is in use; false; corrected in the same conversation |
+| DR fan-out | 7 rails; 5 collected and passed dr_leg_gate --strict; mistral, muse dropped |
+| muse claim | declared burned on one 429; usage counter: window 1%, weekly 99%; conclusion made without the instrument |
+| Graph in Relate | 57 636 notes, 213 124 links, ~3 s load, 304 MB, neighbour query 16-25 ms |
+| Orphans | 3 590 -> 3 963; pure Python cross-check matched |
+| Parser | custom regex -> markdown-it-py; 165 s vs 11 s |
+| Panel | 22 rounds on link parsing; orphan shift < 1%; 47 tests, 20 of 22 mutants red |
+| Plaud 08.12 | first check 0 records (cloud lag of hours); morning 2, evening 26, 27th empty |
+| Quote | "rag" in 2 lines; only phrase "graph rag is you do better rag, and just a graph on top"; no "drop RAG" |
+| Bench (synthetic, 202 notes, 91 q) | R@5 0.978 vs 0.88; paraphrase_bridge 0.917 vs 0.25; answer 0.478 vs 0.42 |
+| Risk | SUPERSEDES dictionary written after viewing the bench |
+| Exposure | hackathon repo local, nothing sent out |
+
+## 5. PAS: one message, two transcripts
+
+Problem. Owner asked to restore the n8n setup: one message with two transcripts.
+
+Solution. One condition output changed; 102 nodes diffed against backup.
+
+Acceptance. Old check counted whisper/11labs labels: weak, does not bind reply to voice note. New check matches replies by input voice note ID; control breakages 9, then 15, all caught.
+
+4-8.12: 72 voice notes, exactly one reply each, 71 with both versions; 1 exception: combined text 4 687 UTF-16 units vs MAX_LEN=4000, second version replaced with a warning.
+
+Continuation task open. External panel skipped on explicit owner ban on sending anything outside.
+
+## 6. Star dashboard on one tab
+
+| Item | Fact |
+|---|---|
+| Before | 10 goals; link wall as a separate artifact |
+| After | 3 060 parts, 8 226 links inside the star |
+| Chains | computed in JS; cross-checked with Python via node: 43/43, then 10/10 |
+| Tests | _test_wall_loader.py 143/143; 23 red breakages |
+| Panel | r1-r7 did not converge; round 6 not run |
+| Incident | file edited during a panel run; one run discarded |
+
+## 7. Other
+
+| Item | Fact |
+|---|---|
+| Duplicate work | 2 parallel sessions on one voice task: 2 notebooks, 2 DRs (second quorum 5/6); no topic dedup at start |
+| Two chat IDs | "no new message" check read one identifier; fresh message under phone number; alarm cleared on incomplete export |
+| Maritime DR | 2/6 -> 4/6 legs; dr_leg_gate --strict missed a price swapped to $9.999 (rc=0); shared clipboard, pbpaste took another session's text |
+| NotebookLM | 4 episodes (RU 11.1, 16.9 min; EN 5.1, 5.5 min); panel caught "$46.2M for 66%" misread as stake price; audio not listened; done = generated; source delete on nonexistent id returned "Deleted" |
+| Roblox test | accepted death up to 31.2 s vs promised 30; red 30.848 s pass=false, green 30.031 s pass=true; old pass=true passed a frozen banner |
+| Paris deck | 13 claims, each number footnoted to a DR |
+| osxphotos | export with empty list dumps whole library (twice); guard [ -s uu.txt ] |
+
+## 8. Patterns
+
+P1. SUCCESS with empty output is a failure. Demote it at the adapter, not at the gate.
+
+P2. Fixed per-rail timeouts undercount slow rails; scale the timeout with payload size and cap it.
+
+P3. A one-turn agent that may call tools will sometimes burn the turn; allow a few turns and forbid tools in the prompt.
+
+P4. UI automation keyed on visible labels breaks silently on app updates; a 100% failure rate since a date points to an external rename.
+
+P5. Command-line payloads near OS limits need a measured budget test; prefer a script file over an encoded inline command.
+
+P6. A log line that says "launched" proves the sender ran. Delivery is proven only by the receiver's artifact.
+
+P7. Zero records from a cloud source with upload lag is a statement about the hour of the query.
+
+P8. One 429 does not establish a quota state; read the usage counter before declaring a rail burned.
+
+P9. Acceptance must bind output to input by ID; aggregate label counts pass with mismatched pairs.
+
+P10. Do not edit files while a review panel runs; the verdict binds to bytes no longer on disk.
+
+P11. A rollout that refuses to overwrite diverged nodes is correct; report those nodes as not delivered.
+
+P12. Tuning a dictionary after viewing the bench is an overfitting risk; state it with the scores.
+
+## 9. Not verified
+
+Gate on the fan-out fix (⚠️); grok reliability under parallel fan-outs; 2 diverged and 5 offline fleet nodes; NotebookLM audio quality; long-text continuation in PAS; star panel convergence.
+
+Sources: retros for the day 36 files, canon beats 0; personal, household and third-party topics omitted.
 
 ---
 *Invented by Mycroft and Tony. Palo Alto AI Research Lab.*

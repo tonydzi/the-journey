@@ -149,6 +149,9 @@ Reproducible: a frozen ledger snapshot + `verify_claims.py` regenerate all ten h
 - [Week 26 (Nov 23-29)](07-november-delivery/week-26/) - the week a fix is asked whose switch it flips
 - [Week 27 (Nov 30 - Dec 6)](07-november-delivery/week-27/) - the week a thing written down is asked who will do it
 
+### [08 - December: Evidence](08-december-evidence/) · *a silence is not a fact: an alarm nobody reads and an empty answer from an instrument both have to be checked against the thing itself*
+- [Week 28 (Dec 7-13)](08-december-evidence/week-28/) - the week a silence is asked who was supposed to speak
+
 ## Editions and what's coming
 
 A book does not ship like a library, so the unit here is **a completed month, not a commit** —
