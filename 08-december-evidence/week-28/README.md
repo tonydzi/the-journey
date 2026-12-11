@@ -15,4 +15,6 @@ The week opens with Day 187 (December 7): a chat watchdog saw the silence correc
 
 *Week 28 is open: 4 of 7 days (December 7 - December 13) are written.*
 
-Source note: Day 187 is written from 5 retros (personal and research-for-a-call topics left out), no canon beats. Day 188 is written from 36 retros (personal, household and third-party retros not used), no canon beats. Day 189 is written from 25 retros (private topics left out), no canon beats. Day 190 is written from 8 retros (private topics left out), no canon beats. The Facebook public-posts block is not collected: the wall feed has been silent for about 83 days (known gap).
+Source note: Day 187 is written from 5 retros (personal and research-for-a-call topics left out), no canon beats. Day 188 is written from 36 retros (personal, household and third-party retros not used), no canon beats. Day 189 is written from 25 retros (private topics left out), no canon beats.
+
+Day 190 is written from 8 retros (private topics left out), no canon beats. The Facebook public-posts block is not collected: the wall feed has been silent for about 83 days (known gap).
